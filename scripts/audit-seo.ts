@@ -42,10 +42,14 @@ function main(): void {
       }
     }
 
-    // 2. Meta Description
+    // 2. Meta Description & Keywords (TDK)
     const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
     if (!descMatch || !descMatch[1].trim()) {
       errors.push(`[${rel}] 缺失 meta description`);
+    }
+    const kwMatch = html.match(/<meta\s+name="keywords"\s+content="([^"]*)"/i);
+    if (!kwMatch || !kwMatch[1].trim()) {
+      errors.push(`[${rel}] 缺失 meta keywords`);
     }
 
     // 3. H1 count === 1

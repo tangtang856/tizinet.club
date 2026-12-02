@@ -6,10 +6,12 @@ import {
   getAirportBySlug
 } from "../src/data/airports";
 import { GLOSSARY } from "../src/data/articles";
+import { getBrandTdk } from "../src/data/brand-tdk";
 import { ALL_BLOG_ARTICLES, ALL_GUIDES } from "../src/data/content-index";
 import { RECOMMEND_TOPICS, REVIEWS } from "../src/data/reviews";
 import { BUILD_DATE, SITE_DOMAIN, SITE_NAME, canonicalFor, escHtml, relPath } from "./site-config";
 import { PageMeta } from "./render-layout";
+import { renderNodeBenchmarkSection } from "./render-pages-core";
 
 function renderSidebar(
   fromFile: string,
@@ -101,11 +103,12 @@ export function buildReviewPages(): PageMeta[] {
   const detailPages: PageMeta[] = REVIEWS.map((r) => {
     const from = `review/${r.slug}/index.html`;
     const ap = getAirportBySlug(r.slug)!;
+    const tdk = getBrandTdk(ap);
     const toc = [
       { id: "conclusion", label: "一句话结论与资料属性" },
       { id: "intro", label: "机场基本介绍" },
       { id: "plans", label: "套餐价格表" },
-      { id: "routes", label: "节点与线路资料" },
+      { id: "routes", label: "节点与测速参考数据" },
       { id: "clients", label: "客户端支持" },
       { id: "ai-streaming", label: "AI 与流媒体支持" },
       { id: "pros-cons", label: "优缺点分析" },
@@ -122,7 +125,7 @@ export function buildReviewPages(): PageMeta[] {
             <span class="badge">发布：${escHtml(r.publishedAt)}</span>
             <span class="badge">最后核验：${escHtml(r.updatedAt)}</span>
           </div>
-          <h1>${escHtml(r.h1)}</h1>
+          <h1>${escHtml(ap.name)} 深度评测：${escHtml(tdk.shortName)}如何？套餐与节点测速全解析</h1>
           <p class="section-subtitle">${escHtml(ap.tagline)}</p>
         </div>
       </header>
@@ -136,10 +139,10 @@ export function buildReviewPages(): PageMeta[] {
             <div class="callout callout-warn">
               <div class="callout-title">信息来源与实测边界区分</div>
               <ul class="bullet-list" style="margin:0;">
-                <li><strong>官方/公开资料：</strong>套餐名称、价格、计费周期、标称流量、公开协议与地区目录。</li>
+                <li><strong>公开套餐与节点测速参考：</strong>价格、流量及各地区延迟/吞吐参考表提取自 <code>jiediantuijian.shop</code> 公开评测档案（${escHtml(r.updatedAt)}）。</li>
                 <li><strong>编辑整理资料：</strong>每 GB 成本折算、计费陷阱提示与适用人群归类。</li>
-                <li><strong>实际测试结果：</strong>本站尚未在本地三网环境下进行连续测速，文中不包含任何虚构测速分数。</li>
-                <li><strong>尚未核实资料：</strong>${escHtml(ap.unverifiedFields.join("；"))}。</li>
+                <li><strong>本地多运营商说明：</strong>不同省份电信/联通/移动实际速度与晚高峰负载存在差异，建议首月月付自行验证。</li>
+                <li><strong>待核实补充：</strong>${escHtml(ap.unverifiedFields.join("；"))}。</li>
               </ul>
             </div>
           </section>
@@ -181,12 +184,13 @@ export function buildReviewPages(): PageMeta[] {
           </section>
 
           <section id="routes">
-            <h2>三、节点与线路资料</h2>
+            <h2>三、节点线路与测速参考数据</h2>
             <p><strong>线路架构摘要：</strong>${escHtml(ap.lineSummary)} ｜ <strong>支持协议：</strong>${escHtml(ap.protocols.join(" / "))}</p>
             <p><strong>覆盖地区：</strong>${escHtml(ap.regions.join("、"))}</p>
             <ul class="bullet-list">
               ${r.nodeAndRouteNotes.map((n) => `<li>${escHtml(n)}</li>`).join("")}
             </ul>
+            ${renderNodeBenchmarkSection(ap.slug)}
           </section>
 
           <section id="clients">
@@ -264,8 +268,9 @@ export function buildReviewPages(): PageMeta[] {
 
     return {
       fileRelPath: from,
-      title: r.seoTitle,
-      description: r.metaDescription,
+      title: tdk.reviewTitle,
+      description: tdk.reviewDesc,
+      keywords: tdk.reviewKeywords,
       activeNav: "review",
       ogType: "article",
       publishedAt: r.publishedAt,
@@ -279,8 +284,8 @@ export function buildReviewPages(): PageMeta[] {
         {
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: r.h1,
-          description: r.metaDescription,
+          headline: `${ap.name} 深度评测：${tdk.shortName}如何？套餐与节点测速全解析`,
+          description: tdk.reviewDesc,
           datePublished: r.publishedAt,
           dateModified: r.updatedAt,
           author: { "@type": "Organization", name: SITE_NAME },

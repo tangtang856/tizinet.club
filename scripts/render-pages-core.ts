@@ -14,7 +14,9 @@ import {
 } from "../src/data/rankings";
 import { RECOMMEND_TOPICS, REVIEWS, TopicCluster } from "../src/data/reviews";
 import { GLOSSARY } from "../src/data/articles";
+import { getBrandTdk } from "../src/data/brand-tdk";
 import { ALL_BLOG_ARTICLES, ALL_GUIDES } from "../src/data/content-index";
+import { NODE_BENCHMARKS } from "../src/data/node-benchmarks";
 import { BUILD_DATE, SITE_DOMAIN, SITE_NAME, canonicalFor, escHtml, relPath } from "./site-config";
 import { PageMeta } from "./render-layout";
 
@@ -925,13 +927,58 @@ export function buildRankingPages(): PageMeta[] {
   return [rankingHub, overallPage, valuePage, budgetPage, stablePage];
 }
 
+export function renderNodeBenchmarkSection(slug: string): string {
+  const rows = NODE_BENCHMARKS[slug] || [];
+  if (rows.length === 0) return "";
+  return `
+    <h2 style="margin-top:2rem;">节点线路与测速参考数据表（公开参考档案）</h2>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 0.75rem;">
+      数据来源：提取自 <code>jiediantuijian.shop</code> 公开节点测速记录（2026-12-02 核对），仅供参考对比；实际体验与您本地三网运营商、宽带速率及晚高峰并发相关。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>测试区域与节点</th>
+            <th>物理位置与机房</th>
+            <th>平均延迟 (Ping)</th>
+            <th>网络抖动</th>
+            <th>晚高峰丢包率</th>
+            <th>峰值下载吞吐</th>
+            <th>YouTube 4K 速率</th>
+            <th>最佳适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map(
+              (n) => `<tr>
+            <td><strong>${escHtml(n.region)}</strong></td>
+            <td>${escHtml(n.datacenter)}</td>
+            <td><span class="badge badge-blue">${escHtml(n.ping)}</span></td>
+            <td>${escHtml(n.jitter)}</td>
+            <td>${escHtml(n.packetLoss)}</td>
+            <td><strong>${escHtml(n.peakSpeed)}</strong></td>
+            <td>${escHtml(n.youtube4k)}</td>
+            <td>${escHtml(n.bestFor)}</td>
+          </tr>`
+            )
+            .join("\n          ")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
 export function buildAirportProfilePages(): PageMeta[] {
   return AIRPORTS.map((a) => {
     const from = `airport/${a.slug}/index.html`;
+    const tdk = getBrandTdk(a);
     return {
       fileRelPath: from,
-      title: `${a.name} 资料档案：套餐价格、协议与线路核验状态 - TiziNet.club`,
-      description: `${a.name} 结构化资料档案：${a.tagline}。查看公开套餐明细、每 GB 折算成本、支持地区、协议、优缺点及未核实字段说明。`,
+      title: tdk.profileTitle,
+      description: tdk.profileDesc,
+      keywords: tdk.profileKeywords,
       ogType: "article",
       updatedAt: a.lastVerified === "尚未核实" ? BUILD_DATE : a.lastVerified,
       breadcrumbs: [
@@ -943,8 +990,8 @@ export function buildAirportProfilePages(): PageMeta[] {
         {
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: `${a.name} 品牌资料档案`,
-          description: a.description,
+          headline: `${tdk.shortName}如何？${a.name} 套餐价格、流量与节点测速档案`,
+          description: tdk.profileDesc,
           dateModified: BUILD_DATE,
           author: { "@type": "Organization", name: SITE_NAME }
         }
@@ -956,7 +1003,7 @@ export function buildAirportProfilePages(): PageMeta[] {
               ${statusBadgeHtml(a.testStatus)}
               <span class="badge">核验日期：${escHtml(a.lastVerified || "尚未核实")}</span>
             </div>
-            <h1>${escHtml(a.name)} 资料档案</h1>
+            <h1>${escHtml(tdk.shortName)}如何？${escHtml(a.name)} 套餐价格、流量与节点参数档案</h1>
             <p class="section-subtitle">${escHtml(a.description)}</p>
           </div>
         </header>
@@ -1022,6 +1069,8 @@ export function buildAirportProfilePages(): PageMeta[] {
                 </tbody>
               </table>
             </div>
+
+            ${renderNodeBenchmarkSection(a.slug)}
 
             <div class="grid grid-2" style="margin-top:1.75rem;">
               <div class="card">

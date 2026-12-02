@@ -17,6 +17,7 @@ export interface PageMeta {
   fileRelPath: string;
   title: string;
   description: string;
+  keywords?: string;
   robots?: string;
   ogType?: "website" | "article";
   publishedAt?: string;
@@ -74,6 +75,7 @@ export function renderLayout(meta: PageMeta): string {
     fileRelPath,
     title,
     description,
+    keywords = "机场推荐,机场节点,性价比机场,梯子推荐,vpn,vpn机场,vpn节点,vpn推荐",
     robots = "index, follow",
     ogType = "website",
     publishedAt,
@@ -123,6 +125,7 @@ export function renderLayout(meta: PageMeta): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escHtml(title)}</title>
   <meta name="description" content="${escHtml(description)}">
+  <meta name="keywords" content="${escHtml(keywords)}">
   <meta name="robots" content="${escHtml(robots)}">
   <link rel="canonical" href="${escHtml(canonical)}">
   <link rel="icon" type="image/svg+xml" href="${escHtml(faviconHref)}">
