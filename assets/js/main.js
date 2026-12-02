@@ -23,6 +23,14 @@
     }
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function renderResults(query) {
     if (!searchResults) return;
     var index = (window.__TIZINET_DATA__ && window.__TIZINET_DATA__.searchIndex) || [];
@@ -35,10 +43,11 @@
             item.category.toLowerCase().indexOf(q) !== -1
           );
         })
-      : index.slice(0, 8);
+      : index.slice(0, 10);
 
     if (matches.length === 0) {
-      searchResults.innerHTML = '<div style="padding:1rem;color:#64748b;">未找到匹配内容，请尝试其他关键词（如：性价比、IEPL、小火箭、微风网络、隐形人）。</div>';
+      searchResults.innerHTML =
+        '<div style="padding:1rem;color:#62726a;">未找到匹配内容，请尝试其他关键词（如：性价比、IEPL、小火箭、微风网络、隐形人）。</div>';
       return;
     }
 
@@ -59,14 +68,6 @@
         );
       })
       .join("");
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   if (searchOpenBtn && searchModal) {
@@ -98,23 +99,76 @@
     });
   }
 
-  var filterBtns = document.querySelectorAll("[data-filter-btn]");
-  if (filterBtns.length > 0) {
-    var filterCards = document.querySelectorAll("[data-filter-card]");
-    filterBtns.forEach(function (btn) {
+  // Homepage brand filter tabs (supports multi-tag data-brand-tags)
+  var brandTabBtns = document.querySelectorAll("[data-brand-filter]");
+  if (brandTabBtns.length > 0) {
+    var brandCards = document.querySelectorAll("[data-brand-tags]");
+    brandTabBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var targetCat = btn.getAttribute("data-filter-btn");
-        filterBtns.forEach(function (b) {
-          b.classList.remove("btn-primary");
-          b.classList.add("btn-outline");
+        var tag = btn.getAttribute("data-brand-filter");
+        brandTabBtns.forEach(function (b) {
+          b.classList.remove("is-active");
         });
-        btn.classList.remove("btn-outline");
-        btn.classList.add("btn-primary");
-        filterCards.forEach(function (card) {
-          var cardCat = card.getAttribute("data-filter-card");
-          card.style.display = targetCat === "all" || cardCat === targetCat ? "" : "none";
+        btn.classList.add("is-active");
+        brandCards.forEach(function (card) {
+          var tags = (card.getAttribute("data-brand-tags") || "").split(",");
+          card.style.display = tag === "all" || tags.indexOf(tag) !== -1 ? "" : "none";
         });
       });
     });
   }
+
+  // Blog / Guides category + keyword combined filter
+  var filterBtns = document.querySelectorAll("[data-filter-btn]");
+  var hubSearchInput = document.getElementById("hub-filter-input");
+  var currentCat = "all";
+
+  function applyHubFilter() {
+    var q = hubSearchInput ? hubSearchInput.value.trim().toLowerCase() : "";
+    var filterCards = document.querySelectorAll("[data-filter-card]");
+    filterCards.forEach(function (card) {
+      var cardCat = card.getAttribute("data-filter-card");
+      var text = (card.textContent || "").toLowerCase();
+      var matchCat = currentCat === "all" || cardCat === currentCat;
+      var matchQuery = !q || text.indexOf(q) !== -1;
+      card.style.display = matchCat && matchQuery ? "" : "none";
+    });
+  }
+
+  if (filterBtns.length > 0) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentCat = btn.getAttribute("data-filter-btn") || "all";
+        filterBtns.forEach(function (b) {
+          b.classList.remove("btn-primary", "is-active");
+          b.classList.add("btn-outline");
+        });
+        btn.classList.remove("btn-outline");
+        btn.classList.add("btn-primary", "is-active");
+        applyHubFilter();
+      });
+    });
+  }
+
+  if (hubSearchInput) {
+    hubSearchInput.addEventListener("input", applyHubFilter);
+  }
+
+  // Click-to-copy coupon code pills
+  var couponBtns = document.querySelectorAll("[data-copy-code]");
+  couponBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.getAttribute("data-copy-code");
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () {
+          var orig = btn.textContent;
+          btn.textContent = "已复制: " + code;
+          setTimeout(function () {
+            btn.textContent = orig;
+          }, 1600);
+        });
+      }
+    });
+  });
 })();

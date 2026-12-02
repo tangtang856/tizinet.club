@@ -332,14 +332,17 @@ export function buildGuidePages(): PageMeta[] {
       </header>
       <section class="section">
         <div class="container">
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
-            <button type="button" class="btn btn-primary btn-sm" data-filter-btn="all">全部 (${ALL_GUIDES.length})</button>
-            ${platforms
-              .map(
-                (p) =>
-                  `<button type="button" class="btn btn-outline btn-sm" data-filter-btn="${escHtml(p)}">${escHtml(p)}</button>`
-              )
-              .join("")}
+          <div class="compare-controls" style="justify-content:space-between;">
+            <div class="filter-bar" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary btn-sm is-active" data-filter-btn="all">全部 (${ALL_GUIDES.length})</button>
+              ${platforms
+                .map(
+                  (p) =>
+                    `<button type="button" class="btn btn-outline btn-sm" data-filter-btn="${escHtml(p)}">${escHtml(p)}</button>`
+                )
+                .join("")}
+            </div>
+            <input id="hub-filter-input" class="form-input" type="search" placeholder="筛选教程关键词（如：TUN、小火箭、WSL2）..." aria-label="筛选教程">
           </div>
           <div class="grid grid-3">
             ${ALL_GUIDES.map(
@@ -486,14 +489,17 @@ export function buildBlogPages(): PageMeta[] {
       </header>
       <section class="section">
         <div class="container">
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
-            <button type="button" class="btn btn-primary btn-sm" data-filter-btn="all">全部 (${ALL_BLOG_ARTICLES.length})</button>
-            ${categories
-              .map(
-                (c) =>
-                  `<button type="button" class="btn btn-outline btn-sm" data-filter-btn="${escHtml(c)}">${escHtml(c)}</button>`
-              )
-              .join("")}
+          <div class="compare-controls" style="flex-direction:column;align-items:stretch;">
+            <input id="hub-filter-input" class="form-input" type="search" placeholder="输入关键词即时筛选 100 篇文章（如：微风、隐形人、ChatGPT、4K、DNS、月付）..." aria-label="筛选文章">
+            <div class="filter-bar" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary btn-sm is-active" data-filter-btn="all">全部 (${ALL_BLOG_ARTICLES.length})</button>
+              ${categories
+                .map(
+                  (c) =>
+                    `<button type="button" class="btn btn-outline btn-sm" data-filter-btn="${escHtml(c)}">${escHtml(c)}</button>`
+                )
+                .join("")}
+            </div>
           </div>
           <div class="grid grid-2">
             ${ALL_BLOG_ARTICLES.map(
