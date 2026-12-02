@@ -173,9 +173,9 @@ export function buildHomePage(): PageMeta {
                 <th>排名</th>
                 <th>品牌</th>
                 <th>参考套餐与价格</th>
-                <th>标称流量</th>
                 <th>线路类型</th>
-                <th>适合人群</th>
+                <th>协议与设备</th>
+                <th>优惠码</th>
                 <th>详情入口</th>
               </tr>
             </thead>
@@ -185,15 +185,15 @@ export function buildHomePage(): PageMeta {
                   (row) => `<tr>
                 <td><strong>#${row.rank}</strong> <span class="badge badge-blue">${row.score}/100</span></td>
                 <td><a href="${escHtml(relPath(from, `airport/${row.airport.slug}/index.html`))}"><strong>${escHtml(row.airport.name)}</strong></a></td>
-                <td>${escHtml(formatCurrency(row.representativePlan.price, row.representativePlan.currency))}</td>
-                <td>${escHtml(`${row.representativePlan.trafficGb}GB`)}${
-                    row.representativePlan.defaultMultiplier !== 1
-                      ? ` <small>(${row.representativePlan.defaultMultiplier}x 倍率)</small>`
-                      : ""
-                  }</td>
+                <td>${escHtml(row.airport.startingPriceNote || `${formatCurrency(row.representativePlan.price, row.representativePlan.currency)}/月`)} · ${escHtml(`${row.representativePlan.trafficGb}GB`)}</td>
                 <td>${escHtml(row.airport.lineSummary)}</td>
-                <td>${escHtml(row.airport.suitableFor[0] || "")}</td>
-                <td><a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `review/${row.airport.slug}/index.html`))}">查看评测</a></td>
+                <td>${escHtml(row.airport.protocols.join(" / "))} · ${escHtml(row.airport.deviceLimit)}</td>
+                <td>${row.airport.couponCode ? `<code>${escHtml(row.airport.couponCode)}</code>` : "-"}</td>
+                <td style="white-space:nowrap;">
+                  <a href="${escHtml(relPath(from, `airport/${row.airport.slug}/index.html`))}">档案</a> ·
+                  <a href="${escHtml(relPath(from, `review/${row.airport.slug}/index.html`))}">评测</a> ·
+                  <a href="${escHtml(row.airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">官网</a>
+                </td>
               </tr>`
                 )
                 .join("\n              ")}
@@ -632,7 +632,11 @@ export function buildRankingPages(): PageMeta[] {
                   <td>${r.breakdown.architecture} / ${r.breakdown.transparency} / ${r.breakdown.billingFlex} / ${r.breakdown.compatibility}</td>
                   <td>${escHtml(r.representativePlan.name)}<br><small>${escHtml(formatCurrency(r.representativePlan.price, r.representativePlan.currency))}</small></td>
                   <td>${escHtml(r.summaryReason)}<br><small style="color:var(--text-muted);">适合：${escHtml(r.airport.suitableFor[0] || "")}</small></td>
-                  <td><a class="btn btn-outline btn-sm" href="${escHtml(relPath("ranking/overall/index.html", `review/${r.airport.slug}/index.html`))}">独立评测</a></td>
+                  <td style="white-space:nowrap;">
+                    <a href="${escHtml(relPath("ranking/overall/index.html", `airport/${r.airport.slug}/index.html`))}">档案</a> ·
+                    <a href="${escHtml(relPath("ranking/overall/index.html", `review/${r.airport.slug}/index.html`))}">评测</a> ·
+                    <a href="${escHtml(r.airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">官网</a>
+                  </td>
                 </tr>`
                   )
                   .join("\n                ")}

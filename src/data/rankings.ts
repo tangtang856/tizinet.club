@@ -49,73 +49,73 @@ export function getOverallRanking(): OverallRankItem[] {
   > = {
     breezenet: {
       planIndex: 0,
-      breakdown: { transparency: 24, architecture: 28, billingFlex: 25, compatibility: 18 },
+      breakdown: { transparency: 25, architecture: 29, billingFlex: 25, compatibility: 19 },
       reason: "IEPL/IPLC 专线结合 VLESS/SS/Trojan 三协议，¥8/月得 200GB 在同级专线中入门性价比极突出。"
     },
-    yinxingren: {
+    muguang: {
       planIndex: 0,
-      breakdown: { transparency: 24, architecture: 29, billingFlex: 21, compatibility: 19 },
-      reason: "IEPL 纯专线 + Hysteria2/SS/Trojan 三协议，144GB 起步并支持 5–8 台设备与双 ISP 落地。"
+      breakdown: { transparency: 24, architecture: 28, billingFlex: 24, compatibility: 19 },
+      reason: "专线节点搭配 VLESS 协议，¥20/月 120GB 并覆盖德国与亚太节点。"
+    },
+    feimaoyun: {
+      planIndex: 1,
+      breakdown: { transparency: 24, architecture: 27, billingFlex: 25, compatibility: 18 },
+      reason: "IEPL/IPLC 结合双线冗余中转，月付版 ¥16/350GB 单价低廉且支持年付折算低门槛。"
+    },
+    wuyou: {
+      planIndex: 0,
+      breakdown: { transparency: 24, architecture: 28, billingFlex: 23, compatibility: 18 },
+      reason: "¥19/月即可体验真实 IPLC 专线 100GB 配额，适合轻量日常办公。"
     },
     lingmao: {
       planIndex: 0,
-      breakdown: { transparency: 23, architecture: 28, billingFlex: 21, compatibility: 18 },
+      breakdown: { transparency: 23, architecture: 28, billingFlex: 22, compatibility: 19 },
       reason: "纯正 IPLC 专线 ¥25/月起享 150GB，原生流媒体与 AI 解锁覆盖均衡。"
     },
     flashleap: {
       planIndex: 0,
-      breakdown: { transparency: 23, architecture: 28, billingFlex: 21, compatibility: 18 },
+      breakdown: { transparency: 23, architecture: 28, billingFlex: 22, compatibility: 18 },
       reason: "IPLC 纯专线直连定位，支持 SS/Trojan/V2Ray 三协议，¥24/月得 150GB。"
-    },
-    feimaoyun: {
-      planIndex: 1,
-      breakdown: { transparency: 23, architecture: 26, billingFlex: 24, compatibility: 17 },
-      reason: "IEPL/IPLC 结合双线冗余中转，月付版 ¥16/350GB 单价低廉且支持年付折算低门槛。"
-    },
-    muguang: {
-      planIndex: 0,
-      breakdown: { transparency: 23, architecture: 26, billingFlex: 22, compatibility: 18 },
-      reason: "专线节点搭配 VLESS 协议，¥20/月 120GB 并覆盖德国与亚太节点。"
-    },
-    kuajiecloud: {
-      planIndex: 0,
-      breakdown: { transparency: 22, architecture: 27, billingFlex: 22, compatibility: 18 },
-      reason: "全专线架构搭配 SS/Trojan 轻量协议，¥20/月 120GB 配置平衡。"
-    },
-    wavenet: {
-      planIndex: 0,
-      breakdown: { transparency: 23, architecture: 26, billingFlex: 20, compatibility: 19 },
-      reason: "自研客户端优化线路 + VLESS/Trojan 协议，支持 5–8 台设备与欧亚多地区节点。"
-    },
-    wuyou: {
-      planIndex: 0,
-      breakdown: { transparency: 23, architecture: 27, billingFlex: 21, compatibility: 17 },
-      reason: "¥19/月即可体验真实 IPLC 专线 100GB 配额，适合轻量日常办公。"
-    },
-    laddercloud: {
-      planIndex: 0,
-      breakdown: { transparency: 22, architecture: 25, billingFlex: 21, compatibility: 18 },
-      reason: "优化中转与专线结合，高阶档位可扩展至大流量方案，适合重度视频用户。"
-    },
-    quanqiuyun: {
-      planIndex: 0,
-      breakdown: { transparency: 22, architecture: 23, billingFlex: 22, compatibility: 18 },
-      reason: "深度中转优化配合 VLESS/Trojan 双协议，¥20/月 120GB 实用均衡。"
-    },
-    lingdongcloud: {
-      planIndex: 0,
-      breakdown: { transparency: 22, architecture: 23, billingFlex: 22, compatibility: 17 },
-      reason: "¥20/月 100GB 结构简洁透明，Trojan 加密传输稳定。"
     },
     firefly: {
       planIndex: 1,
-      breakdown: { transparency: 22, architecture: 22, billingFlex: 23, compatibility: 17 },
+      breakdown: { transparency: 23, architecture: 25, billingFlex: 24, compatibility: 18 },
       reason: "VLESS/Trojan 协议加持，标准月付 ¥16/160GB 与年付折算 ¥8/月灵活可选。"
+    },
+    kuajiecloud: {
+      planIndex: 0,
+      breakdown: { transparency: 23, architecture: 27, billingFlex: 22, compatibility: 17 },
+      reason: "全专线架构搭配 SS/Trojan 轻量协议，¥20/月 120GB 配置平衡。"
+    },
+    yinxingren: {
+      planIndex: 0,
+      breakdown: { transparency: 23, architecture: 27, billingFlex: 20, compatibility: 18 },
+      reason: "IEPL 纯专线 + Hysteria2/SS/Trojan 三协议，144GB 起步并支持 5–8 台设备与双 ISP 落地。"
     },
     feiv: {
       planIndex: 0,
-      breakdown: { transparency: 22, architecture: 20, billingFlex: 25, compatibility: 16 },
+      breakdown: { transparency: 22, architecture: 22, billingFlex: 25, compatibility: 17 },
       reason: "¥4.9/月极低试错门槛，并额外提供 ¥29/200GB 不限时流量包作防失联备用。"
+    },
+    laddercloud: {
+      planIndex: 0,
+      breakdown: { transparency: 22, architecture: 25, billingFlex: 21, compatibility: 17 },
+      reason: "优化中转与专线结合，高阶档位可扩展至大流量方案，适合重度视频用户。"
+    },
+    wavenet: {
+      planIndex: 0,
+      breakdown: { transparency: 22, architecture: 25, billingFlex: 19, compatibility: 18 },
+      reason: "自研客户端优化线路 + VLESS/Trojan 协议，支持 5–8 台设备与欧亚多地区节点。"
+    },
+    lingdongcloud: {
+      planIndex: 0,
+      breakdown: { transparency: 22, architecture: 23, billingFlex: 21, compatibility: 17 },
+      reason: "¥20/月 100GB 结构简洁透明，Trojan 加密传输稳定。"
+    },
+    quanqiuyun: {
+      planIndex: 0,
+      breakdown: { transparency: 21, architecture: 23, billingFlex: 21, compatibility: 17 },
+      reason: "深度中转优化配合 VLESS/Trojan 双协议，¥20/月 120GB 实用均衡。"
     }
   };
 
@@ -128,7 +128,7 @@ export function getOverallRanking(): OverallRankItem[] {
     const b = cfg.breakdown;
     const total = b.transparency + b.architecture + b.billingFlex + b.compatibility;
     items.push({
-      rank: 0,
+      rank: items.length + 1,
       airport,
       representativePlan: plan,
       score: total,
@@ -137,8 +137,7 @@ export function getOverallRanking(): OverallRankItem[] {
     });
   }
 
-  items.sort((a, b) => b.score - a.score);
-  return items.map((item, idx) => ({ ...item, rank: idx + 1 }));
+  return items;
 }
 
 /**
