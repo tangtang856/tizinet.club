@@ -496,16 +496,17 @@ export function buildRecommendHubPage(): PageMeta {
   const from = "recommend/index.html";
   return {
     fileRelPath: from,
-    title: "按场景选择机场推荐与 VPN 节点方案 - TiziNet.club",
+    title: "六大用途细分目录：按预算、专线及海外业务匹配梯子方案 - TiziNet.club",
     description:
-      "按低预算、高端 IEPL 专线、新手入门、稳定优先、AI 服务与流媒体解锁六大核心场景整理机场推荐专题。",
+      "围绕低花费试错、IEPL/IPLC 专线、零基础入门、高可用备份、AI 开发及 4K 影音六类典型场景，汇集各自核心评估标准及对应候选名单。",
+    keywords: "梯子分类,场景专栏,IEPL专线,4K影音梯子,AI工具专线,低预算梯子,零基础梯子",
     activeNav: "recommend",
-    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "机场推荐" }],
+    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "场景专栏" }],
     schemas: [
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "机场推荐场景专题列表",
+        name: "六大用途细分目录",
         itemListElement: RECOMMEND_TOPICS.map((t, i) => ({
           "@type": "ListItem",
           position: i + 1,
@@ -517,9 +518,9 @@ export function buildRecommendHubPage(): PageMeta {
     bodyHtml: `
       <header class="page-header">
         <div class="container">
-          <span class="badge badge-blue">选型专题中心</span>
-          <h1>按使用场景选择机场推荐与节点方案</h1>
-          <p class="section-subtitle">每个场景对应独立落地页，避免多个页面争夺相同搜索意图。点击进入查看适用条件与对应方案。</p>
+          <span class="badge badge-blue">场景分类专栏</span>
+          <h1>六大用途细分目录：按预算及业务需求精准匹配</h1>
+          <p class="section-subtitle">围绕不同上网目标划分为六个独立专栏，每个专栏聚焦单一用途，点击即可查阅对应筛选条件及候选清单。</p>
         </div>
       </header>
       <section class="section">
