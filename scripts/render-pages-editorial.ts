@@ -11,7 +11,7 @@ import { ALL_BLOG_ARTICLES, ALL_GUIDES } from "../src/data/content-index";
 import { RECOMMEND_TOPICS, REVIEWS } from "../src/data/reviews";
 import { BUILD_DATE, SITE_DOMAIN, SITE_NAME, canonicalFor, escHtml, relPath } from "./site-config";
 import { PageMeta } from "./render-layout";
-import { renderNodeBenchmarkSection } from "./render-pages-core";
+import { renderNodeBenchmarkSection, renderPagerNav } from "./render-pages-core";
 
 function renderSidebar(
   fromFile: string,
@@ -100,10 +100,20 @@ export function buildReviewPages(): PageMeta[] {
     `
   };
 
-  const detailPages: PageMeta[] = REVIEWS.map((r) => {
+  const detailPages: PageMeta[] = REVIEWS.map((r, idx) => {
     const from = `review/${r.slug}/index.html`;
     const ap = getAirportBySlug(r.slug)!;
     const tdk = getBrandTdk(ap);
+    const prevR = REVIEWS[(idx - 1 + REVIEWS.length) % REVIEWS.length];
+    const nextR = REVIEWS[(idx + 1) % REVIEWS.length];
+    const prevAp = getAirportBySlug(prevR.slug)!;
+    const nextAp = getAirportBySlug(nextR.slug)!;
+    const relatedBlogs = ALL_BLOG_ARTICLES.filter(
+      (b) =>
+        b.h1.includes(tdk.shortName) ||
+        b.directAnswer.includes(tdk.shortName) ||
+        b.sections.some((s) => s.paragraphs.some((p) => p.includes(tdk.shortName)))
+    ).slice(0, 4);
     const toc = [
       { id: "conclusion", label: "一句话结论与资料属性" },
       { id: "intro", label: "机场基本介绍" },
@@ -252,6 +262,29 @@ export function buildReviewPages(): PageMeta[] {
             </ul>
             <p><strong>最后核验日期：</strong>${escHtml(r.updatedAt)}（任何官网临时调价或入口变动，请以实时结算页面为准）</p>
           </section>
+
+          ${
+            relatedBlogs.length > 0
+              ? `<div class="related-cluster">
+            <h3>延伸对比与选型文章</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+              ${relatedBlogs
+                .map(
+                  (b) =>
+                    `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a>`
+                )
+                .join("")}
+            </div>
+          </div>`
+              : ""
+          }
+
+          ${renderPagerNav(
+            from,
+            { label: "上一篇评测", title: `${prevAp.name} 评测`, targetFile: `review/${prevR.slug}/index.html` },
+            { label: `全部 ${REVIEWS.length} 篇评测`, targetFile: "review/index.html" },
+            { label: "下一篇评测", title: `${nextAp.name} 评测`, targetFile: `review/${nextR.slug}/index.html` }
+          )}
         </article>
 
         ${renderSidebar(
@@ -362,8 +395,13 @@ export function buildGuidePages(): PageMeta[] {
     `
   };
 
-  const detailPages: PageMeta[] = ALL_GUIDES.map((g) => {
+  const detailPages: PageMeta[] = ALL_GUIDES.map((g, idx) => {
     const from = `guides/${g.slug}/index.html`;
+    const prevG = ALL_GUIDES[(idx - 1 + ALL_GUIDES.length) % ALL_GUIDES.length];
+    const nextG = ALL_GUIDES[(idx + 1) % ALL_GUIDES.length];
+    const reverseBlogs = ALL_BLOG_ARTICLES.filter((b) =>
+      b.relatedGuideSlugs.includes(g.slug)
+    ).slice(0, 4);
     const toc = [
       { id: "prereq", label: "准备工作" },
       ...g.sections.map((s) => ({ id: s.id, label: s.heading })),
@@ -436,6 +474,29 @@ export function buildGuidePages(): PageMeta[] {
               </div>
               <p style="font-size:0.88rem;color:var(--text-muted);">参考来源：${escHtml(g.sources.join(" | "))} ｜ 发布日期：${escHtml(g.publishedAt)} ｜ 更新日期：${escHtml(g.updatedAt)}</p>
             </section>
+
+            ${
+              reverseBlogs.length > 0
+                ? `<div class="related-cluster">
+              <h3>延伸深度阅读（关联选型与排障文章）</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                ${reverseBlogs
+                  .map(
+                    (b) =>
+                      `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+                : ""
+            }
+
+            ${renderPagerNav(
+              from,
+              { label: "上一篇教程", title: prevG.h1, targetFile: `guides/${prevG.slug}/index.html` },
+              { label: `全部 ${ALL_GUIDES.length} 篇教程`, targetFile: "guides/index.html" },
+              { label: "下一篇教程", title: nextG.h1, targetFile: `guides/${nextG.slug}/index.html` }
+            )}
           </article>
           ${renderSidebar(
             from,
@@ -518,12 +579,38 @@ export function buildBlogPages(): PageMeta[] {
     `
   };
 
-  const detailPages: PageMeta[] = ALL_BLOG_ARTICLES.map((a) => {
+  const detailPages: PageMeta[] = ALL_BLOG_ARTICLES.map((a, idx) => {
     const from = `blog/${a.slug}/index.html`;
+    const prevArt = ALL_BLOG_ARTICLES[(idx - 1 + ALL_BLOG_ARTICLES.length) % ALL_BLOG_ARTICLES.length];
+    const nextArt = ALL_BLOG_ARTICLES[(idx + 1) % ALL_BLOG_ARTICLES.length];
+
+    const sameCategory = ALL_BLOG_ARTICLES.filter(
+      (b) => b.slug !== a.slug && b.slug !== nextArt.slug && b.category === a.category
+    ).slice(0, 3);
+    const extraRelatedArticles =
+      sameCategory.length > 0
+        ? sameCategory
+        : ALL_BLOG_ARTICLES.filter((b) => b.slug !== a.slug && b.slug !== nextArt.slug).slice(0, 3);
+
+    const fullText = `${a.h1} ${a.directAnswer} ${a.sections.map((s) => s.paragraphs.join(" ")).join(" ")}`;
+    let matchedAirports = AIRPORTS.filter((ap) => {
+      const sn = getBrandTdk(ap).shortName.replace("机场", "");
+      return fullText.includes(ap.name) || fullText.includes(sn);
+    }).slice(0, 3);
+    if (matchedAirports.length === 0 && a.relatedTopicSlugs.length > 0) {
+      const topic = RECOMMEND_TOPICS.find((t) => t.slug === a.relatedTopicSlugs[0]);
+      if (topic) {
+        matchedAirports = topic.airportSlugs
+          .slice(0, 3)
+          .map((s) => getAirportBySlug(s))
+          .filter((x): x is NonNullable<typeof x> => Boolean(x));
+      }
+    }
+
     const toc = [
       ...a.sections.map((s) => ({ id: s.id, label: s.heading })),
       ...(a.faq ? [{ id: "faq", label: "常见问题" }] : []),
-      { id: "related", label: "关联专题与参考" }
+      { id: "related", label: "关联专题、品牌与延伸阅读" }
     ];
 
     return {
@@ -610,8 +697,45 @@ export function buildBlogPages(): PageMeta[] {
                   })
                   .join("")}
               </div>
-              <p style="font-size:0.88rem;color:var(--text-muted);">参考来源：${escHtml(a.sources.join(" | "))}</p>
+
+              ${
+                matchedAirports.length > 0
+                  ? `<div class="related-cluster">
+                <h3>相关品牌档案与独立评测直达</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                  ${matchedAirports
+                    .map(
+                      (ap) =>
+                        `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `airport/${ap.slug}/index.html`))}">${escHtml(ap.name)} 档案</a>` +
+                        ` <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `review/${ap.slug}/index.html`))}">${escHtml(getBrandTdk(ap).shortName)}评测</a>`
+                    )
+                    .join("")}
+                </div>
+              </div>`
+                  : ""
+              }
+
+              <div class="related-cluster">
+                <h3>延伸阅读（同主题与相关指南）</h3>
+                <ul class="bullet-list" style="margin:0;">
+                  ${extraRelatedArticles
+                    .map(
+                      (b) =>
+                        `<li><a href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a></li>`
+                    )
+                    .join("")}
+                </ul>
+              </div>
+
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-top:1rem;">参考来源：${escHtml(a.sources.join(" | "))}</p>
             </section>
+
+            ${renderPagerNav(
+              from,
+              { label: "上一篇文章", title: prevArt.h1, targetFile: `blog/${prevArt.slug}/index.html` },
+              { label: `全部 ${ALL_BLOG_ARTICLES.length} 篇文章`, targetFile: "blog/index.html" },
+              { label: "下一篇文章", title: nextArt.h1, targetFile: `blog/${nextArt.slug}/index.html` }
+            )}
           </article>
           ${renderSidebar(
             from,
@@ -677,8 +801,19 @@ export function buildGlossaryPages(): PageMeta[] {
     `
   };
 
-  const detailPages: PageMeta[] = GLOSSARY.map((item) => {
+  const detailPages: PageMeta[] = GLOSSARY.map((item, idx) => {
     const from = `glossary/${item.slug}/index.html`;
+    const prevTerm = GLOSSARY[(idx - 1 + GLOSSARY.length) % GLOSSARY.length];
+    const nextTerm = GLOSSARY[(idx + 1) % GLOSSARY.length];
+    const reverseGlossaryBlogs = ALL_BLOG_ARTICLES.filter(
+      (b) => b.relatedGlossarySlugs.includes(item.slug) && !item.relatedBlogSlugs.includes(b.slug)
+    ).slice(0, 4);
+    const combinedBlogs = [
+      ...item.relatedBlogSlugs
+        .map((bs) => ALL_BLOG_ARTICLES.find((x) => x.slug === bs))
+        .filter((x): x is NonNullable<typeof x> => Boolean(x)),
+      ...reverseGlossaryBlogs
+    ].slice(0, 5);
     const toc = [
       ...item.sections.map((s) => ({ id: s.id, label: s.heading })),
       { id: "next-reading", label: "关联教程与延伸阅读" }
@@ -736,17 +871,22 @@ export function buildGlossaryPages(): PageMeta[] {
                       : "";
                   })
                   .join("")}
-                ${item.relatedBlogSlugs
-                  .map((bs) => {
-                    const b = ALL_BLOG_ARTICLES.find((x) => x.slug === bs);
-                    return b
-                      ? `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a>`
-                      : "";
-                  })
+                ${combinedBlogs
+                  .map(
+                    (b) =>
+                      `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a>`
+                  )
                   .join("")}
               </div>
               <p style="font-size:0.88rem;color:var(--text-muted);">资料来源：${escHtml(item.sources.join(" | "))}</p>
             </section>
+
+            ${renderPagerNav(
+              from,
+              { label: "上一个词条", title: prevTerm.term, targetFile: `glossary/${prevTerm.slug}/index.html` },
+              { label: "知识百科目录", targetFile: "glossary/index.html" },
+              { label: "下一个词条", title: nextTerm.term, targetFile: `glossary/${nextTerm.slug}/index.html` }
+            )}
           </article>
           ${renderSidebar(from, toc, ["beginner", "stable"])}
         </div>

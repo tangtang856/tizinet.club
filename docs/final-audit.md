@@ -19,7 +19,7 @@
 | 唯一 H1 检查 | `npm run audit:seo` | **PASS** | 全部 187 个页面均严格包含且仅包含 1 个 `<h1>` |
 | Canonical 规范校验 | `npm run audit:seo` | **PASS** | 全站 Canonical 指向 `https://tizinet.club/...`，无 `localhost` 或测试域名 |
 | Robots Meta 校验 | `npm run audit:seo` | **PASS** | 公开页为 `index, follow`，`404.html` 为 `noindex, follow` |
-| 失效站内链接检查 | `npm run check:links` | **PASS** | 检查 187 个 HTML 文件共 8,941 处站内相对链接与静态资源引用，0 失效链接 |
+| 失效站内链接与孤岛检查 | `npm run check:links` | **PASS** | 检查 187 个 HTML 文件全部站内相对链接与静态资源引用，0 失效链接，0 孤岛页面 |
 | 严格相对路径校验（`file://` 兼容） | `npm run check:links` | **PASS** | 0 处以 `/` 开头的站内资源或页面跳转路径 |
 | 空白页面与未替换变量 | `npm run audit:seo` | **PASS** | 无空白页面，无 `{{...}}` 未替换变量 |
 | Sitemap 与 `robots.txt` | `npm run audit:seo` | **PASS** | 生成 `sitemap-index.xml` 与 `sitemap-0.xml`（186 URL，已排除 `404.html`） |

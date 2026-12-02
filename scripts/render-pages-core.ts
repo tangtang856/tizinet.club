@@ -648,6 +648,7 @@ export function buildRankingPages(): PageMeta[] {
 
   const rankingNav = (current: string) => {
     const links = [
+      { id: "index", label: "排行榜中心", target: "ranking/index.html" },
       { id: "overall", label: "综合排行榜", target: "ranking/overall/index.html" },
       { id: "value", label: "性价比排行榜", target: "ranking/value/index.html" },
       { id: "budget", label: "低预算排行榜", target: "ranking/budget/index.html" },
@@ -670,7 +671,11 @@ export function buildRankingPages(): PageMeta[] {
     description:
       "基于线路架构、资料透明度、付费灵活度与客户端兼容性 4 项公开可核验维度评分的 2026 机场综合排行榜，不含虚构测速。",
     activeNav: "ranking",
-    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "综合排行榜" }],
+    breadcrumbs: [
+      { label: "首页", targetFile: "index.html" },
+      { label: "机场排行", targetFile: "ranking/index.html" },
+      { label: "综合排行榜" }
+    ],
     schemas: [
       {
         "@context": "https://schema.org",
@@ -783,7 +788,11 @@ export function buildRankingPages(): PageMeta[] {
     description:
       "严格区分月付、长周期与不限时按量计费，并按流量倍率自动折算真实每 GB 单价的 2026 性价比机场排行榜。",
     activeNav: "ranking",
-    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "性价比排行榜" }],
+    breadcrumbs: [
+      { label: "首页", targetFile: "index.html" },
+      { label: "机场排行", targetFile: "ranking/index.html" },
+      { label: "性价比排行榜" }
+    ],
     schemas: [
       {
         "@context": "https://schema.org",
@@ -837,7 +846,11 @@ export function buildRankingPages(): PageMeta[] {
     description:
       "筛选单次支出 60 元以内或月均 45 元以下的已核实入门机场套餐，对比真实流量、线路类型与试错风险。",
     activeNav: "ranking",
-    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "低预算排行榜" }],
+    breadcrumbs: [
+      { label: "首页", targetFile: "index.html" },
+      { label: "机场排行", targetFile: "ranking/index.html" },
+      { label: "低预算排行榜" }
+    ],
     schemas: [
       {
         "@context": "https://schema.org",
@@ -909,7 +922,11 @@ export function buildRankingPages(): PageMeta[] {
     description:
       "不编造延迟数字，仅依据公开传输架构（IEPL 专线、CN2 GIA、自动换 IP、分组限速机制）评估机场与 VPN 节点稳定性。",
     activeNav: "ranking",
-    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "稳定性排行榜" }],
+    breadcrumbs: [
+      { label: "首页", targetFile: "index.html" },
+      { label: "机场排行", targetFile: "ranking/index.html" },
+      { label: "稳定性排行榜" }
+    ],
     schemas: [
       {
         "@context": "https://schema.org",
@@ -1057,10 +1074,43 @@ export function renderNodeBenchmarkSection(slug: string): string {
   `;
 }
 
+export interface PagerLink {
+  label: string;
+  title: string;
+  targetFile: string;
+}
+
+export function renderPagerNav(
+  fromFile: string,
+  prev: PagerLink,
+  center: { label: string; targetFile: string },
+  next: PagerLink
+): string {
+  return `<nav class="pager-nav" aria-label="上下篇阅读导航">
+    <a class="pager-card" href="${escHtml(relPath(fromFile, prev.targetFile))}">
+      <span class="pager-label">← ${escHtml(prev.label)}</span>
+      <span class="pager-title">${escHtml(prev.title)}</span>
+    </a>
+    <a class="pager-center" href="${escHtml(relPath(fromFile, center.targetFile))}">${escHtml(center.label)}</a>
+    <a class="pager-card pager-card-next" href="${escHtml(relPath(fromFile, next.targetFile))}">
+      <span class="pager-label">${escHtml(next.label)} →</span>
+      <span class="pager-title">${escHtml(next.title)}</span>
+    </a>
+  </nav>`;
+}
+
 export function buildAirportProfilePages(): PageMeta[] {
-  return AIRPORTS.map((a) => {
+  return AIRPORTS.map((a, idx) => {
     const from = `airport/${a.slug}/index.html`;
     const tdk = getBrandTdk(a);
+    const prevAp = AIRPORTS[(idx - 1 + AIRPORTS.length) % AIRPORTS.length];
+    const nextAp = AIRPORTS[(idx + 1) % AIRPORTS.length];
+    const relatedBlogs = ALL_BLOG_ARTICLES.filter(
+      (b) =>
+        b.h1.includes(tdk.shortName) ||
+        b.directAnswer.includes(tdk.shortName) ||
+        b.sections.some((s) => s.paragraphs.some((p) => p.includes(tdk.shortName)))
+    ).slice(0, 4);
     return {
       fileRelPath: from,
       title: tdk.profileTitle,
@@ -1178,6 +1228,29 @@ export function buildAirportProfilePages(): PageMeta[] {
               </ul>
               <p style="margin:0.65rem 0 0;font-size:0.86rem;">资料来源：${escHtml(a.sources.join(" | "))}</p>
             </div>
+
+            ${
+              relatedBlogs.length > 0
+                ? `<div class="related-cluster">
+              <h3>延伸阅读：涉及 ${escHtml(tdk.shortName)} 的对比与选型文章</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                ${relatedBlogs
+                  .map(
+                    (b) =>
+                      `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+                : ""
+            }
+
+            ${renderPagerNav(
+              from,
+              { label: "上一家品牌档案", title: prevAp.name, targetFile: `airport/${prevAp.slug}/index.html` },
+              { label: "综合排行榜", targetFile: "ranking/overall/index.html" },
+              { label: "下一家品牌档案", title: nextAp.name, targetFile: `airport/${nextAp.slug}/index.html` }
+            )}
           </div>
         </section>
       `

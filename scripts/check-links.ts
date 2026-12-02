@@ -22,6 +22,10 @@ function main(): void {
   const htmlFiles = walkFiles(DIST_DIR, [".html"]);
   const cssAndJsFiles = walkFiles(DIST_DIR, [".css", ".js"]);
   const errors: string[] = [];
+  const inboundCounts = new Map<string, number>();
+  for (const f of htmlFiles) {
+    inboundCounts.set(path.relative(DIST_DIR, f).replace(/\\/g, "/"), 0);
+  }
   let checkedRefs = 0;
 
   for (const file of htmlFiles) {
@@ -50,7 +54,19 @@ function main(): void {
       const resolved = path.resolve(dir, cleanRef);
       if (!fs.existsSync(resolved)) {
         errors.push(`[${rel}] 失效内部路径或资源: ${val} -> ${path.relative(DIST_DIR, resolved)}`);
+      } else if (resolved.endsWith(".html")) {
+        const targetRel = path.relative(DIST_DIR, resolved).replace(/\\/g, "/");
+        if (targetRel !== rel) {
+          inboundCounts.set(targetRel, (inboundCounts.get(targetRel) || 0) + 1);
+        }
       }
+    }
+  }
+
+  for (const [pageRel, count] of inboundCounts.entries()) {
+    if (pageRel === "404.html") continue;
+    if (count === 0) {
+      errors.push(`[${pageRel}] 检测到孤岛页面（0 站内入站链接）`);
     }
   }
 
@@ -71,7 +87,7 @@ function main(): void {
   }
 
   console.log(
-    `[check-links] PASS: 检查 ${htmlFiles.length} 个 HTML 文件与 ${checkedRefs} 个站内相对链接/静态资源，0 失效链接，0 根绝对路径 (/)。`
+    `[check-links] PASS: 检查 ${htmlFiles.length} 个 HTML 文件与 ${checkedRefs} 个站内相对链接/静态资源，0 失效链接，0 孤岛页面，0 根绝对路径 (/)。`
   );
 }
 
