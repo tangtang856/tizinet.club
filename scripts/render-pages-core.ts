@@ -1036,41 +1036,45 @@ export function renderNodeBenchmarkSection(slug: string): string {
   const rows = NODE_BENCHMARKS[slug] || [];
   if (rows.length === 0) return "";
   return `
-    <h2 style="margin-top:2rem;">节点线路与测速参考数据表（公开参考档案）</h2>
-    <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 0.75rem;">
+    <h2 style="margin-top:2rem;">节点线路与测速参考数据（公开参考档案）</h2>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 0.85rem;">
       数据来源：提取自 <code>jiediantuijian.shop</code> 公开节点测速记录（2027-12-02 核对），仅供参考对比；实际体验与您本地三网运营商、宽带速率及晚高峰并发相关。
     </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>测试区域与节点</th>
-            <th>物理位置与机房</th>
-            <th>平均延迟 (Ping)</th>
-            <th>网络抖动</th>
-            <th>晚高峰丢包率</th>
-            <th>峰值下载吞吐</th>
-            <th>YouTube 4K 速率</th>
-            <th>最佳适用场景</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows
-            .map(
-              (n) => `<tr>
-            <td><strong>${escHtml(n.region)}</strong></td>
-            <td>${escHtml(n.datacenter)}</td>
-            <td><span class="badge badge-blue">${escHtml(n.ping)}</span></td>
-            <td>${escHtml(n.jitter)}</td>
-            <td>${escHtml(n.packetLoss)}</td>
-            <td><strong>${escHtml(n.peakSpeed)}</strong></td>
-            <td>${escHtml(n.youtube4k)}</td>
-            <td>${escHtml(n.bestFor)}</td>
-          </tr>`
-            )
-            .join("\n          ")}
-        </tbody>
-      </table>
+    <div class="bench-list">
+      ${rows
+        .map(
+          (n) => `<article class="bench-card">
+        <div class="bench-head">
+          <div class="bench-title-group">
+            <strong class="bench-region">${escHtml(n.region)}</strong>
+            <span class="bench-dc">${escHtml(n.datacenter)}</span>
+          </div>
+          <div class="bench-highlight">
+            <span class="badge badge-blue">延迟 ${escHtml(n.ping)}</span>
+            <strong class="bench-speed">${escHtml(n.peakSpeed)}</strong>
+          </div>
+        </div>
+        <div class="bench-metrics">
+          <div class="bench-metric">
+            <span class="bench-label">网络抖动</span>
+            <span class="bench-val">${escHtml(n.jitter)}</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">晚高峰丢包</span>
+            <span class="bench-val">${escHtml(n.packetLoss)}</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">YouTube 4K</span>
+            <span class="bench-val">${escHtml(n.youtube4k)}</span>
+          </div>
+          <div class="bench-metric bench-metric-wide">
+            <span class="bench-label">最佳适用场景</span>
+            <span class="bench-val">${escHtml(n.bestFor)}</span>
+          </div>
+        </div>
+      </article>`
+        )
+        .join("\n      ")}
     </div>
   `;
 }

@@ -154,87 +154,191 @@
             </div>
 
             
-    <h2 style="margin-top:2rem;">节点线路与测速参考数据表（公开参考档案）</h2>
-    <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 0.75rem;">
+    <h2 style="margin-top:2rem;">节点线路与测速参考数据（公开参考档案）</h2>
+    <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 0.85rem;">
       数据来源：提取自 <code>jiediantuijian.shop</code> 公开节点测速记录（2027-12-02 核对），仅供参考对比；实际体验与您本地三网运营商、宽带速率及晚高峰并发相关。
     </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>测试区域与节点</th>
-            <th>物理位置与机房</th>
-            <th>平均延迟 (Ping)</th>
-            <th>网络抖动</th>
-            <th>晚高峰丢包率</th>
-            <th>峰值下载吞吐</th>
-            <th>YouTube 4K 速率</th>
-            <th>最佳适用场景</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>🇭🇰 香港 HK</strong></td>
-            <td>沙田 / 柴湾 Mega-i BGP 专线落地</td>
-            <td><span class="badge badge-blue">15 ms</span></td>
-            <td>1 ms</td>
-            <td>0.1% ~ 0.2%</td>
-            <td><strong>818 Mbps</strong></td>
-            <td>123110 Kbps</td>
-            <td>日常核心主力、超低延迟浏览、涉外办公</td>
-          </tr>
-          <tr>
-            <td><strong>🇯🇵 日本 JP</strong></td>
-            <td>东京 Equinix TY8 原生住宅落地</td>
-            <td><span class="badge badge-blue">31 ms</span></td>
-            <td>1.4 ms</td>
-            <td>0.1% ~ 0.2%</td>
-            <td><strong>779 Mbps</strong></td>
-            <td>114003 Kbps</td>
-            <td>ChatGPT/Claude、动画疯、日服游戏低延迟联机</td>
-          </tr>
-          <tr>
-            <td><strong>🇸🇬 新加坡 SG</strong></td>
-            <td>裕廊西 Global Switch 顶级骨干节点</td>
-            <td><span class="badge badge-blue">39 ms</span></td>
-            <td>2 ms</td>
-            <td>0.1% ~ 0.2%</td>
-            <td><strong>761 Mbps</strong></td>
-            <td>113929 Kbps</td>
-            <td>东南亚 TikTok 电商、流媒体双ISP原生解锁</td>
-          </tr>
-          <tr>
-            <td><strong>🇹🇼 台湾 TW</strong></td>
-            <td>台北 是方电讯 (Chief Telecom) 优质机房</td>
-            <td><span class="badge badge-blue">18 ms</span></td>
-            <td>1.4 ms</td>
-            <td>0.1% ~ 0.2%</td>
-            <td><strong>783 Mbps</strong></td>
-            <td>116644 Kbps</td>
-            <td>Bilibili 港澳台限定、巴哈姆特、繁中流媒体</td>
-          </tr>
-          <tr>
-            <td><strong>🇺🇸 美国 US</strong></td>
-            <td>洛杉矶 One Wilshire 核心跨太平洋枢纽</td>
-            <td><span class="badge badge-blue">121 ms</span></td>
-            <td>2.5 ms</td>
-            <td>0.1% ~ 0.2%</td>
-            <td><strong>714 Mbps</strong></td>
-            <td>93857 Kbps</td>
-            <td>美区 Apple ID / PayPal、全量 AI 工具免风控</td>
-          </tr>
-          <tr>
-            <td><strong>🇪🇺 德国/英国 EU</strong></td>
-            <td>法兰克福 / 伦敦 Telehouse 跨国数据中心</td>
-            <td><span class="badge badge-blue">134 ms</span></td>
-            <td>3.3 ms</td>
-            <td>0.1% ~ 0.2%</td>
-            <td><strong>713 Mbps</strong></td>
-            <td>93264 Kbps</td>
-            <td>欧洲本地化合规服务、学术科研文献极速查阅</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="bench-list">
+      <article class="bench-card">
+        <div class="bench-head">
+          <div class="bench-title-group">
+            <strong class="bench-region">🇭🇰 香港 HK</strong>
+            <span class="bench-dc">沙田 / 柴湾 Mega-i BGP 专线落地</span>
+          </div>
+          <div class="bench-highlight">
+            <span class="badge badge-blue">延迟 15 ms</span>
+            <strong class="bench-speed">818 Mbps</strong>
+          </div>
+        </div>
+        <div class="bench-metrics">
+          <div class="bench-metric">
+            <span class="bench-label">网络抖动</span>
+            <span class="bench-val">1 ms</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">晚高峰丢包</span>
+            <span class="bench-val">0.1% ~ 0.2%</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">YouTube 4K</span>
+            <span class="bench-val">123110 Kbps</span>
+          </div>
+          <div class="bench-metric bench-metric-wide">
+            <span class="bench-label">最佳适用场景</span>
+            <span class="bench-val">日常核心主力、超低延迟浏览、涉外办公</span>
+          </div>
+        </div>
+      </article>
+      <article class="bench-card">
+        <div class="bench-head">
+          <div class="bench-title-group">
+            <strong class="bench-region">🇯🇵 日本 JP</strong>
+            <span class="bench-dc">东京 Equinix TY8 原生住宅落地</span>
+          </div>
+          <div class="bench-highlight">
+            <span class="badge badge-blue">延迟 31 ms</span>
+            <strong class="bench-speed">779 Mbps</strong>
+          </div>
+        </div>
+        <div class="bench-metrics">
+          <div class="bench-metric">
+            <span class="bench-label">网络抖动</span>
+            <span class="bench-val">1.4 ms</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">晚高峰丢包</span>
+            <span class="bench-val">0.1% ~ 0.2%</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">YouTube 4K</span>
+            <span class="bench-val">114003 Kbps</span>
+          </div>
+          <div class="bench-metric bench-metric-wide">
+            <span class="bench-label">最佳适用场景</span>
+            <span class="bench-val">ChatGPT/Claude、动画疯、日服游戏低延迟联机</span>
+          </div>
+        </div>
+      </article>
+      <article class="bench-card">
+        <div class="bench-head">
+          <div class="bench-title-group">
+            <strong class="bench-region">🇸🇬 新加坡 SG</strong>
+            <span class="bench-dc">裕廊西 Global Switch 顶级骨干节点</span>
+          </div>
+          <div class="bench-highlight">
+            <span class="badge badge-blue">延迟 39 ms</span>
+            <strong class="bench-speed">761 Mbps</strong>
+          </div>
+        </div>
+        <div class="bench-metrics">
+          <div class="bench-metric">
+            <span class="bench-label">网络抖动</span>
+            <span class="bench-val">2 ms</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">晚高峰丢包</span>
+            <span class="bench-val">0.1% ~ 0.2%</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">YouTube 4K</span>
+            <span class="bench-val">113929 Kbps</span>
+          </div>
+          <div class="bench-metric bench-metric-wide">
+            <span class="bench-label">最佳适用场景</span>
+            <span class="bench-val">东南亚 TikTok 电商、流媒体双ISP原生解锁</span>
+          </div>
+        </div>
+      </article>
+      <article class="bench-card">
+        <div class="bench-head">
+          <div class="bench-title-group">
+            <strong class="bench-region">🇹🇼 台湾 TW</strong>
+            <span class="bench-dc">台北 是方电讯 (Chief Telecom) 优质机房</span>
+          </div>
+          <div class="bench-highlight">
+            <span class="badge badge-blue">延迟 18 ms</span>
+            <strong class="bench-speed">783 Mbps</strong>
+          </div>
+        </div>
+        <div class="bench-metrics">
+          <div class="bench-metric">
+            <span class="bench-label">网络抖动</span>
+            <span class="bench-val">1.4 ms</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">晚高峰丢包</span>
+            <span class="bench-val">0.1% ~ 0.2%</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">YouTube 4K</span>
+            <span class="bench-val">116644 Kbps</span>
+          </div>
+          <div class="bench-metric bench-metric-wide">
+            <span class="bench-label">最佳适用场景</span>
+            <span class="bench-val">Bilibili 港澳台限定、巴哈姆特、繁中流媒体</span>
+          </div>
+        </div>
+      </article>
+      <article class="bench-card">
+        <div class="bench-head">
+          <div class="bench-title-group">
+            <strong class="bench-region">🇺🇸 美国 US</strong>
+            <span class="bench-dc">洛杉矶 One Wilshire 核心跨太平洋枢纽</span>
+          </div>
+          <div class="bench-highlight">
+            <span class="badge badge-blue">延迟 121 ms</span>
+            <strong class="bench-speed">714 Mbps</strong>
+          </div>
+        </div>
+        <div class="bench-metrics">
+          <div class="bench-metric">
+            <span class="bench-label">网络抖动</span>
+            <span class="bench-val">2.5 ms</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">晚高峰丢包</span>
+            <span class="bench-val">0.1% ~ 0.2%</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">YouTube 4K</span>
+            <span class="bench-val">93857 Kbps</span>
+          </div>
+          <div class="bench-metric bench-metric-wide">
+            <span class="bench-label">最佳适用场景</span>
+            <span class="bench-val">美区 Apple ID / PayPal、全量 AI 工具免风控</span>
+          </div>
+        </div>
+      </article>
+      <article class="bench-card">
+        <div class="bench-head">
+          <div class="bench-title-group">
+            <strong class="bench-region">🇪🇺 德国/英国 EU</strong>
+            <span class="bench-dc">法兰克福 / 伦敦 Telehouse 跨国数据中心</span>
+          </div>
+          <div class="bench-highlight">
+            <span class="badge badge-blue">延迟 134 ms</span>
+            <strong class="bench-speed">713 Mbps</strong>
+          </div>
+        </div>
+        <div class="bench-metrics">
+          <div class="bench-metric">
+            <span class="bench-label">网络抖动</span>
+            <span class="bench-val">3.3 ms</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">晚高峰丢包</span>
+            <span class="bench-val">0.1% ~ 0.2%</span>
+          </div>
+          <div class="bench-metric">
+            <span class="bench-label">YouTube 4K</span>
+            <span class="bench-val">93264 Kbps</span>
+          </div>
+          <div class="bench-metric bench-metric-wide">
+            <span class="bench-label">最佳适用场景</span>
+            <span class="bench-val">欧洲本地化合规服务、学术科研文献极速查阅</span>
+          </div>
+        </div>
+      </article>
     </div>
   
 
