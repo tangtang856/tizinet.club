@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root-prefix="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>非大陆区 Apple ID 安全使用规范：App Store 切换与防锁机注意事项 - TiziNet.club</title>
+  <meta name="description" content="详细说明 iPhone/iPad 下载 Shadowrocket 等海外区应用时如何仅在 App Store 切换账号，坚决避免在系统设置 iCloud 登录共享账号导致锁机。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tizinet.club/guides/ios-apple-id-safety/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TiziNet.club">
+  <meta property="og:title" content="非大陆区 Apple ID 安全使用规范：App Store 切换与防锁机注意事项 - TiziNet.club">
+  <meta property="og:description" content="详细说明 iPhone/iPad 下载 Shadowrocket 等海外区应用时如何仅在 App Store 切换账号，坚决避免在系统设置 iCloud 登录共享账号导致锁机。">
+  <meta property="og:url" content="https://tizinet.club/guides/ios-apple-id-safety/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="非大陆区 Apple ID 安全使用规范：App Store 切换与防锁机注意事项 - TiziNet.club">
+  <meta name="twitter:description" content="详细说明 iPhone/iPad 下载 Shadowrocket 等海外区应用时如何仅在 App Store 切换账号，坚决避免在系统设置 iCloud 登录共享账号导致锁机。">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-02">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"iOS 非大陆区 Apple ID 安全使用与防锁机教程","description":"详细说明 iPhone/iPad 下载 Shadowrocket 等海外区应用时如何仅在 App Store 切换账号，坚决避免在系统设置 iCloud 登录共享账号导致锁机。","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"TiziNet.club"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizinet.club/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://tizinet.club/guides/"},{"@type":"ListItem","position":3,"name":"iOS","item":"https://tizinet.club/guides/ios-apple-id-safety/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>TiziNet.club</span>
+        <span class="logo-tag">透明资讯</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../recommend/index.html">机场推荐</a>
+        <a href="../../ranking/overall/index.html">机场排行</a>
+        <a href="../../review/index.html">机场评测</a>
+        <a href="../../compare/index.html">机场对比</a>
+        <a href="../index.html" class="is-active">使用教程</a>
+        <a href="../../blog/index.html">博客文章</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="search-open-btn" class="btn-search" type="button" aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button id="mobile-menu-toggle" class="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a>
+      <a href="../../recommend/index.html">机场推荐</a>
+      <a href="../../ranking/overall/index.html">机场排行</a>
+      <a href="../../review/index.html">机场评测</a>
+      <a href="../../compare/index.html">机场对比</a>
+      <a href="../index.html">使用教程</a>
+      <a href="../../blog/index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../index.html">使用教程</a> <span aria-hidden="true">/</span> <span aria-current="page">iOS</span></nav>
+    
+        <header class="page-header">
+          <div class="container">
+            <span class="badge badge-blue">iOS 教程 · 更新 2026-12-02</span>
+            <h1>iOS 非大陆区 Apple ID 安全使用与防锁机教程</h1>
+            <p class="section-subtitle">使用外区 Apple ID 下载软件时，唯一正确的入口是打开「App Store」右上角头像退出并登录；绝对不能在系统「设置」顶部的 Apple ID / iCloud 页面登录来历不明的账号，否则一旦对方开启查找手机即可远程锁机。</p>
+          </div>
+        </header>
+        <div class="container article-layout">
+          <article class="article-body">
+            <section id="prereq">
+              <div class="callout callout-info">
+                <div class="callout-title">开始前准备</div>
+                <ul class="bullet-list" style="margin:0;">
+                  <li>一台运行 iOS 或 iPadOS 的设备。</li>
+                </ul>
+              </div>
+            </section>
+            <section id="store-only">
+              <h2>一、正确路径：仅在 App Store 内切换</h2>
+              <p>1. 打开蓝色的「App Store」图标（不要进系统「设置」）。</p><p>2. 点击右上角个人头像，滑动到底部点击「退出登录」。</p><p>3. 输入外区 Apple ID 与密码登录，搜索并下载 Shadowrocket 等正版应用。</p><p>4. 下载完成后建议立即退回自己的常用大陆区 Apple ID，不影响已下载软件的正常运行。</p>
+              
+              
+            </section>
+            <section id="never-icloud">
+              <h2>二、安全底线：为什么不能登录共享 iCloud？</h2>
+              <p>如果把他人账号登录到系统设置的 iCloud，设备控制权和「查找我的 iPhone」锁定权会绑定至该账号。最稳妥的方式是自行注册个人专属的海外区 Apple ID 并开启双重认证。</p>
+              
+              
+            </section>
+            <section id="related-knowledge">
+              <h2>相关基础知识与资料来源</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+                <a class="btn btn-outline btn-sm" href="../../glossary/shadowsocks-trojan-hysteria2/index.html">百科：常见代理协议基础</a>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-muted);">参考来源：Apple 官方账户安全与 App Store 使用说明 ｜ 发布日期：2026-12-02 ｜ 更新日期：2026-12-02</p>
+            </section>
+          </article>
+          <aside class="sidebar" aria-label="文章侧边栏">
+    <div class="sidebar-box">
+      <h3>文章目录</h3>
+      <ul class="toc-list">
+        <li><a href="#prereq">准备工作</a></li><li><a href="#store-only">一、正确路径：仅在 App Store 内切换</a></li><li><a href="#never-icloud">二、安全底线：为什么不能登录共享 iCloud？</a></li><li><a href="#related-knowledge">相关基础知识</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>相关推荐专题</h3>
+      <ul class="side-links">
+        <li><a href="../../recommend/beginner/index.html">新手入门推荐</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>站内延伸与最新更新</h3>
+      <ul class="side-links">
+        <li><a href="../windows/index.html">Windows：Windows 客户端使用教程：Cl</a></li><li><a href="../android/index.html">Android：Android 安卓端使用教程：订阅</a></li><li><a href="../ios/index.html">iOS：iOS 端 Shadowrocket</a></li><li><a href="../macos/index.html">macOS：macOS 端使用教程：Clash </a></li><li><a href="../subscription-and-rules/index.html">通用配置：订阅格式与分流规则基础教程</a></li><li><a href="../windows-v2rayn/index.html">Windows：Windows 端 v2rayN 安</a></li><li><a href="../windows-clash-tun/index.html">Windows：Windows 下 Clash Ve</a></li><li><a href="../windows-terminal-proxy/index.html">Windows：Windows 命令行与 Git/n</a></li>
+        <li><a href="../../ranking/overall/index.html">2026 综合排行榜</a></li>
+        <li><a href="../../ranking/value/index.html">性价比排行榜（每 GB 折算）</a></li>
+        <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+      </ul>
+    </div>
+  </aside>
+        </div>
+      
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">TiziNet.club · 机场与 VPN 节点资讯门户</h2>
+          <p style="margin:0;font-size:0.88rem;line-height:1.65;">
+            专注整理中文机场节点、VPN 套餐参数、客户端配置教程与选型方法论。所有参数均区分「公开/官方资料」「编辑整理」与「尚未核实」，不发布虚构测速与虚假用户评价。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../index.html">使用教程中心</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">资料与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../../review/index.html">独立机场评测</a></li>
+            <li><a href="../../blog/index.html">选型指南文章</a></li>
+            <li><a href="../../glossary/index.html">网络知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">站点规范与合规</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分依据</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 TiziNet.club（https://tizinet.club）</span>
+        <span>最近构建核验日期：2026-12-02</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-top">
+        <input id="site-search-input" type="search" placeholder="搜索机场、教程、协议或关键词（如：性价比、IEPL、小火箭）..." aria-label="搜索关键词">
+        <button id="search-close-btn" class="btn btn-outline btn-sm" type="button">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/site-data.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  
+</body>
+</html>

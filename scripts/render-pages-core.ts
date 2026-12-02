@@ -13,7 +13,8 @@ import {
   getValueRankings
 } from "../src/data/rankings";
 import { RECOMMEND_TOPICS, REVIEWS, TopicCluster } from "../src/data/reviews";
-import { BLOG_ARTICLES, GLOSSARY, GUIDES } from "../src/data/articles";
+import { GLOSSARY } from "../src/data/articles";
+import { ALL_BLOG_ARTICLES, ALL_GUIDES } from "../src/data/content-index";
 import { BUILD_DATE, SITE_DOMAIN, SITE_NAME, canonicalFor, escHtml, relPath } from "./site-config";
 import { PageMeta } from "./render-layout";
 
@@ -275,10 +276,10 @@ export function buildHomePage(): PageMeta {
             <h2 class="section-title">客户端使用教程中心</h2>
             <p class="section-subtitle">覆盖 Windows、Android、iOS 与 macOS 主流开源及正版客户端</p>
           </div>
-          <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, "guides/index.html"))}">全部教程 →</a>
+          <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, "guides/index.html"))}">全部 ${ALL_GUIDES.length} 篇教程 →</a>
         </div>
         <div class="grid grid-4">
-          ${GUIDES.slice(0, 4)
+          ${ALL_GUIDES.slice(0, 4)
             .map(
               (g) => `<article class="card card-hover">
             <span class="badge">${escHtml(g.platform)}</span>
@@ -318,12 +319,13 @@ export function buildHomePage(): PageMeta {
         <div class="section-head">
           <div>
             <h2 class="section-title">最新文章与选型深度指南</h2>
-            <p class="section-subtitle">围绕成本核算、线路架构与风险控制的原创实用指南</p>
+            <p class="section-subtitle">围绕成本核算、线路架构、AI/流媒体适配与风险控制的原创实用指南（共 ${ALL_BLOG_ARTICLES.length} 篇）</p>
           </div>
-          <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, "blog/index.html"))}">全部文章 →</a>
+          <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, "blog/index.html"))}">全部 ${ALL_BLOG_ARTICLES.length} 篇文章 →</a>
         </div>
         <div class="grid grid-3">
-          ${BLOG_ARTICLES.map(
+          ${ALL_BLOG_ARTICLES.slice(0, 9)
+            .map(
             (a) => `<article class="card card-hover">
             <div class="card-meta"><span class="badge badge-blue">${escHtml(a.category)}</span><span>${escHtml(a.updatedAt)}</span></div>
             <h3 class="card-title"><a href="${escHtml(relPath(from, `blog/${a.slug}/index.html`))}">${escHtml(a.h1)}</a></h3>
@@ -527,7 +529,7 @@ export function buildRecommendTopicPage(topic: TopicCluster): PageMeta {
               <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, "compare/index.html"))}">横向对比工具</a>
               ${topic.relatedGuideSlugs
                 .map((gs) => {
-                  const g = GUIDES.find((x) => x.slug === gs);
+                  const g = ALL_GUIDES.find((x) => x.slug === gs);
                   return g
                     ? `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `guides/${g.slug}/index.html`))}">${escHtml(g.platform)} 教程</a>`
                     : "";
@@ -535,7 +537,7 @@ export function buildRecommendTopicPage(topic: TopicCluster): PageMeta {
                 .join("")}
               ${topic.relatedBlogSlugs
                 .map((bs) => {
-                  const b = BLOG_ARTICLES.find((x) => x.slug === bs);
+                  const b = ALL_BLOG_ARTICLES.find((x) => x.slug === bs);
                   return b
                     ? `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a>`
                     : "";

@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { AIRPORTS } from "../src/data/airports";
 import { getOverallRanking, getValueRankings } from "../src/data/rankings";
-import { BLOG_ARTICLES, GLOSSARY, GUIDES } from "../src/data/articles";
+import { GLOSSARY } from "../src/data/articles";
+import { ALL_BLOG_ARTICLES, ALL_GUIDES } from "../src/data/content-index";
 import { REVIEWS } from "../src/data/reviews";
 import { SITE_DOMAIN } from "./site-config";
 
@@ -40,28 +41,52 @@ function main(): void {
       }
     }
   }
-  // Ensure pay-as-you-go is not mixed into monthlyPlans
   for (const item of value.monthlyPlans) {
     if (item.plan.billingCycle !== "monthly") {
       errors.push(`月付性价比榜混入了非月付套餐: ${item.plan.name}`);
     }
   }
 
-  // 3. Check duplicate articles / guides / reviews / glossary
-  const checkUnique = (label: string, arr: Array<{ slug: string; h1: string }>) => {
+  // 3. Verify exact 100 articles & 30 guides and uniqueness across all editorial items
+  if (ALL_BLOG_ARTICLES.length !== 100) {
+    errors.push(`博客文章数量期望 100 篇，实际 ${ALL_BLOG_ARTICLES.length} 篇`);
+  }
+  if (ALL_GUIDES.length !== 30) {
+    errors.push(`使用教程数量期望 30 篇，实际 ${ALL_GUIDES.length} 篇`);
+  }
+
+  const checkUnique = (
+    label: string,
+    arr: Array<{ slug: string; h1: string; seoTitle: string; metaDescription: string }>
+  ) => {
     const slugs = new Set<string>();
     const h1s = new Set<string>();
+    const titles = new Set<string>();
+    const descs = new Set<string>();
     for (const x of arr) {
       if (slugs.has(x.slug)) errors.push(`${label} 重复 slug: ${x.slug}`);
       if (h1s.has(x.h1)) errors.push(`${label} 重复 H1: ${x.h1}`);
+      if (titles.has(x.seoTitle)) errors.push(`${label} 重复 seoTitle: ${x.seoTitle}`);
+      if (descs.has(x.metaDescription)) errors.push(`${label} 重复 metaDescription: ${x.metaDescription}`);
       slugs.add(x.slug);
       h1s.add(x.h1);
+      titles.add(x.seoTitle);
+      descs.add(x.metaDescription);
     }
   };
   checkUnique("独立评测", REVIEWS);
-  checkUnique("使用教程", GUIDES);
-  checkUnique("博客文章", BLOG_ARTICLES);
+  checkUnique("使用教程", ALL_GUIDES);
+  checkUnique("博客文章", ALL_BLOG_ARTICLES);
   checkUnique("知识百科", GLOSSARY);
+
+  const guideSlugSet = new Set(ALL_GUIDES.map((g) => g.slug));
+  for (const b of ALL_BLOG_ARTICLES) {
+    for (const gs of b.relatedGuideSlugs) {
+      if (!guideSlugSet.has(gs)) {
+        errors.push(`文章 ${b.slug} 引用了不存在的教程 slug: ${gs}`);
+      }
+    }
+  }
 
   // 4. Verify keyword-map.csv target URLs exist in dist/
   const kwCsvPath = path.join(ROOT, "docs", "keyword-map.csv");
@@ -86,7 +111,7 @@ function main(): void {
     }
   }
 
-  // 5. Check no localhost/test domains or fabricated words
+  // 5. Check no localhost/test domains
   for (const file of fs.readdirSync(DIST_DIR)) {
     if (file.endsWith(".xml") || file === "robots.txt") {
       const txt = fs.readFileSync(path.join(DIST_DIR, file), "utf-8");
@@ -103,7 +128,7 @@ function main(): void {
   }
 
   console.log(
-    `[validate-content] PASS: 机场数据库 (${AIRPORTS.length} 品牌)、排行榜过滤规则、原创内容唯一性及 keyword-map.csv 映射全部校验通过。`
+    `[validate-content] PASS: 机场数据库 (${AIRPORTS.length} 品牌)、${ALL_BLOG_ARTICLES.length} 篇文章、${ALL_GUIDES.length} 篇教程、排行榜过滤规则及 keyword-map.csv 映射全部校验通过。`
   );
 }
 

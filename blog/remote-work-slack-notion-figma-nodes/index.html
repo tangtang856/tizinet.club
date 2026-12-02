@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root-prefix="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>远程办公（Slack / Notion / Figma / GitHub）挑机场看哪几项指标？ - TiziNet.club</title>
+  <meta name="description" content="针对日常依赖 Notion、Figma、Slack、Google Workspace 协同办公的白领与设计师，总结稳定的低抖动节点配置思路。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tizinet.club/blog/remote-work-slack-notion-figma-nodes/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TiziNet.club">
+  <meta property="og:title" content="远程办公（Slack / Notion / Figma / GitHub）挑机场看哪几项指标？ - TiziNet.club">
+  <meta property="og:description" content="针对日常依赖 Notion、Figma、Slack、Google Workspace 协同办公的白领与设计师，总结稳定的低抖动节点配置思路。">
+  <meta property="og:url" content="https://tizinet.club/blog/remote-work-slack-notion-figma-nodes/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="远程办公（Slack / Notion / Figma / GitHub）挑机场看哪几项指标？ - TiziNet.club">
+  <meta name="twitter:description" content="针对日常依赖 Notion、Figma、Slack、Google Workspace 协同办公的白领与设计师，总结稳定的低抖动节点配置思路。">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-02">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"远程协同办公（Notion / Figma / Slack）网络稳定性指南","description":"针对日常依赖 Notion、Figma、Slack、Google Workspace 协同办公的白领与设计师，总结稳定的低抖动节点配置思路。","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"TiziNet.club"},"publisher":{"@type":"Organization","name":"TiziNet.club"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizinet.club/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://tizinet.club/blog/"},{"@type":"ListItem","position":3,"name":"场景方案","item":"https://tizinet.club/blog/remote-work-slack-notion-figma-nodes/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>TiziNet.club</span>
+        <span class="logo-tag">透明资讯</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../recommend/index.html">机场推荐</a>
+        <a href="../../ranking/overall/index.html">机场排行</a>
+        <a href="../../review/index.html">机场评测</a>
+        <a href="../../compare/index.html">机场对比</a>
+        <a href="../../guides/index.html">使用教程</a>
+        <a href="../index.html" class="is-active">博客文章</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="search-open-btn" class="btn-search" type="button" aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button id="mobile-menu-toggle" class="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a>
+      <a href="../../recommend/index.html">机场推荐</a>
+      <a href="../../ranking/overall/index.html">机场排行</a>
+      <a href="../../review/index.html">机场评测</a>
+      <a href="../../compare/index.html">机场对比</a>
+      <a href="../../guides/index.html">使用教程</a>
+      <a href="../index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../index.html">博客文章</a> <span aria-hidden="true">/</span> <span aria-current="page">场景方案</span></nav>
+    
+        <header class="page-header">
+          <div class="container">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <span class="badge badge-blue">场景方案</span>
+              <span class="badge">发布：2026-12-02</span>
+              <span class="badge">更新：2026-12-02</span>
+            </div>
+            <h1>远程协同办公（Notion / Figma / Slack）网络稳定性指南</h1>
+          </div>
+        </header>
+        <div class="container article-layout">
+          <article class="article-body">
+            <div class="callout callout-info">
+              <div class="callout-title">核心结论速览</div>
+              <p style="margin:0;">Figma 实时画布协同与 Slack/Google Meet 同步看重的是长连接不掉线和低抖动，而不是单线程飙极限带宽。推荐优先选用 IEPL/IPLC 专线（如隐形人、灵猫、闪跃、微风网络或无忧），配合规则模式将海外协同域名固定在单一稳定亚洲节点。</p>
+            </div>
+            <section id="figma-tip">
+              <h2>一、避免协同文档反复提示 Reconnecting</h2>
+              <p>在代理策略组里为办公软件关闭「自动测速切换」，手动选定一个新加坡或日本稳妥节点，能大幅减少画布编辑中途断连重载。</p>
+            </section>
+            
+            <section id="related">
+              <h2>关联专题、教程与参考来源</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+                <a class="btn btn-outline btn-sm" href="../../recommend/stable/index.html">专题：稳定优先</a><a class="btn btn-outline btn-sm" href="../../recommend/premium/index.html">专题：高端专线</a>
+                <a class="btn btn-outline btn-sm" href="../../guides/macos/index.html">教程：macOS</a><a class="btn btn-outline btn-sm" href="../../guides/windows-clash-tun/index.html">教程：Windows</a>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-muted);">参考来源：远程协作长连接网络优化经验</p>
+            </section>
+          </article>
+          <aside class="sidebar" aria-label="文章侧边栏">
+    <div class="sidebar-box">
+      <h3>文章目录</h3>
+      <ul class="toc-list">
+        <li><a href="#figma-tip">一、避免协同文档反复提示 Reconnecting</a></li><li><a href="#related">关联专题与参考</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>相关推荐专题</h3>
+      <ul class="side-links">
+        <li><a href="../../recommend/premium/index.html">高端专线推荐</a></li><li><a href="../../recommend/stable/index.html">稳定优先推荐</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>站内延伸与最新更新</h3>
+      <ul class="side-links">
+        <li><a href="../../glossary/iepl-iplc/index.html">百科：IEPL / IPLC 专线</a></li>
+        <li><a href="../../ranking/overall/index.html">2026 综合排行榜</a></li>
+        <li><a href="../../ranking/value/index.html">性价比排行榜（每 GB 折算）</a></li>
+        <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+      </ul>
+    </div>
+  </aside>
+        </div>
+      
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">TiziNet.club · 机场与 VPN 节点资讯门户</h2>
+          <p style="margin:0;font-size:0.88rem;line-height:1.65;">
+            专注整理中文机场节点、VPN 套餐参数、客户端配置教程与选型方法论。所有参数均区分「公开/官方资料」「编辑整理」与「尚未核实」，不发布虚构测速与虚假用户评价。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">资料与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../../review/index.html">独立机场评测</a></li>
+            <li><a href="../index.html">选型指南文章</a></li>
+            <li><a href="../../glossary/index.html">网络知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">站点规范与合规</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分依据</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 TiziNet.club（https://tizinet.club）</span>
+        <span>最近构建核验日期：2026-12-02</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-top">
+        <input id="site-search-input" type="search" placeholder="搜索机场、教程、协议或关键词（如：性价比、IEPL、小火箭）..." aria-label="搜索关键词">
+        <button id="search-close-btn" class="btn btn-outline btn-sm" type="button">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/site-data.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  
+</body>
+</html>

@@ -25,7 +25,7 @@
 操作步骤：
 1. 在 Bing Webmaster Tools 左侧菜单进入 **Sitemaps**。
 2. 点击 **Submit sitemap**，填入 `https://tizinet.club/sitemap-index.xml`。
-3. 检查状态是否变为 `Success`，并核对发现的 URL 数量（当前构建为 66 个可索引页面，已排除 `404.html`）。
+3. 检查状态是否变为 `Success`，并核对发现的 URL 数量（当前构建为 186 个可索引页面，已排除 `404.html`）。
 
 ---
 

@@ -5,7 +5,8 @@ import {
   formatCurrency,
   getAirportBySlug
 } from "../src/data/airports";
-import { BLOG_ARTICLES, GLOSSARY, GUIDES } from "../src/data/articles";
+import { GLOSSARY } from "../src/data/articles";
+import { ALL_BLOG_ARTICLES, ALL_GUIDES } from "../src/data/content-index";
 import { RECOMMEND_TOPICS, REVIEWS } from "../src/data/reviews";
 import { BUILD_DATE, SITE_DOMAIN, SITE_NAME, canonicalFor, escHtml, relPath } from "./site-config";
 import { PageMeta } from "./render-layout";
@@ -295,11 +296,12 @@ export function buildReviewPages(): PageMeta[] {
 
 export function buildGuidePages(): PageMeta[] {
   const hubFrom = "guides/index.html";
+  const platforms = [...new Set(ALL_GUIDES.map((g) => g.platform))];
   const hub: PageMeta = {
     fileRelPath: hubFrom,
-    title: "机场与 VPN 客户端使用教程中心（Windows / Android / iOS / macOS） - TiziNet.club",
+    title: "机场与 VPN 客户端使用教程中心（全平台 30 篇实操指南） - TiziNet.club",
     description:
-      "手把手配置全平台代理客户端：涵盖 Windows Clash Verge Rev、Android sing-box/v2rayNG、iOS Shadowrocket 小火箭、macOS 与分流规则教程。",
+      "手把手配置全平台代理客户端（共 30 篇）：涵盖 Windows、macOS、iOS、Android、Linux、路由器、终端代理及常见断流排障教程。",
     activeNav: "guides",
     breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "使用教程" }],
     schemas: [
@@ -307,7 +309,7 @@ export function buildGuidePages(): PageMeta[] {
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: "客户端使用教程列表",
-        itemListElement: GUIDES.map((g, i) => ({
+        itemListElement: ALL_GUIDES.map((g, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: g.h1,
@@ -318,16 +320,25 @@ export function buildGuidePages(): PageMeta[] {
     bodyHtml: `
       <header class="page-header">
         <div class="container">
-          <span class="badge badge-blue">全平台配置指南</span>
+          <span class="badge badge-blue">全平台配置指南 · 共 ${ALL_GUIDES.length} 篇教程</span>
           <h1>客户端使用教程中心</h1>
           <p class="section-subtitle">建议优先从官方开源仓库或正规应用商店下载客户端，再导入机场订阅并开启规则分流。</p>
         </div>
       </header>
       <section class="section">
         <div class="container">
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
+            <button type="button" class="btn btn-primary btn-sm" data-filter-btn="all">全部 (${ALL_GUIDES.length})</button>
+            ${platforms
+              .map(
+                (p) =>
+                  `<button type="button" class="btn btn-outline btn-sm" data-filter-btn="${escHtml(p)}">${escHtml(p)}</button>`
+              )
+              .join("")}
+          </div>
           <div class="grid grid-3">
-            ${GUIDES.map(
-              (g) => `<article class="card card-hover">
+            ${ALL_GUIDES.map(
+              (g) => `<article class="card card-hover" data-filter-card="${escHtml(g.platform)}">
               <span class="badge">${escHtml(g.platform)}</span>
               <h2 class="card-title"><a href="${escHtml(relPath(hubFrom, `guides/${g.slug}/index.html`))}">${escHtml(g.h1)}</a></h2>
               <p style="margin:0;color:var(--text-secondary);font-size:0.92rem;">${escHtml(g.directAnswer)}</p>
@@ -343,7 +354,7 @@ export function buildGuidePages(): PageMeta[] {
     `
   };
 
-  const detailPages: PageMeta[] = GUIDES.map((g) => {
+  const detailPages: PageMeta[] = ALL_GUIDES.map((g) => {
     const from = `guides/${g.slug}/index.html`;
     const toc = [
       { id: "prereq", label: "准备工作" },
@@ -422,10 +433,12 @@ export function buildGuidePages(): PageMeta[] {
             from,
             toc,
             g.relatedTopicSlugs,
-            GUIDES.filter((x) => x.slug !== g.slug).map((x) => ({
-              label: `${x.platform} 教程`,
-              target: `guides/${x.slug}/index.html`
-            }))
+            ALL_GUIDES.filter((x) => x.slug !== g.slug)
+              .slice(0, 8)
+              .map((x) => ({
+                label: `${x.platform}：${x.h1.slice(0, 18)}`,
+                target: `guides/${x.slug}/index.html`
+              }))
           )}
         </div>
       `
@@ -437,11 +450,12 @@ export function buildGuidePages(): PageMeta[] {
 
 export function buildBlogPages(): PageMeta[] {
   const hubFrom = "blog/index.html";
+  const categories = [...new Set(ALL_BLOG_ARTICLES.map((a) => a.category))];
   const hub: PageMeta = {
     fileRelPath: hubFrom,
-    title: "机场选型指南与 VPN 科普博客文章 - TiziNet.club",
+    title: "机场选型指南与 VPN 科普博客文章（100 篇原创指南） - TiziNet.club",
     description:
-      "聚焦机场推荐避坑、每 GB 成本核算、IEPL 与 CN2 GIA 线路解析、月付风险控制及 AI/流媒体节点要求的原创文章列表。",
+      "收录 100 篇机场推荐对比、每 GB 成本核算、IEPL 与协议解析、AI/流媒体节点适配及分流排障文章。",
     activeNav: "blog",
     breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "博客文章" }],
     schemas: [
@@ -449,7 +463,7 @@ export function buildBlogPages(): PageMeta[] {
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: "TiziNet.club 选型指南文章",
-        itemListElement: BLOG_ARTICLES.map((a, i) => ({
+        itemListElement: ALL_BLOG_ARTICLES.map((a, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: a.h1,
@@ -460,16 +474,25 @@ export function buildBlogPages(): PageMeta[] {
     bodyHtml: `
       <header class="page-header">
         <div class="container">
-          <span class="badge badge-blue">原创选型方法论</span>
+          <span class="badge badge-blue">原创选型方法论 · 共 ${ALL_BLOG_ARTICLES.length} 篇文章</span>
           <h1>博客文章与选型深度指南</h1>
-          <p class="section-subtitle">围绕用户真实搜索意图撰写，开篇直接给出明确判断依据。</p>
+          <p class="section-subtitle">围绕用户真实搜索意图撰写，开篇直接给出明确判断依据，支持按分类快速筛选。</p>
         </div>
       </header>
       <section class="section">
         <div class="container">
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
+            <button type="button" class="btn btn-primary btn-sm" data-filter-btn="all">全部 (${ALL_BLOG_ARTICLES.length})</button>
+            ${categories
+              .map(
+                (c) =>
+                  `<button type="button" class="btn btn-outline btn-sm" data-filter-btn="${escHtml(c)}">${escHtml(c)}</button>`
+              )
+              .join("")}
+          </div>
           <div class="grid grid-2">
-            ${BLOG_ARTICLES.map(
-              (a) => `<article class="card card-hover">
+            ${ALL_BLOG_ARTICLES.map(
+              (a) => `<article class="card card-hover" data-filter-card="${escHtml(a.category)}">
               <div class="card-meta"><span class="badge badge-blue">${escHtml(a.category)}</span><span>发布：${escHtml(a.publishedAt)}</span></div>
               <h2 class="card-title"><a href="${escHtml(relPath(hubFrom, `blog/${a.slug}/index.html`))}">${escHtml(a.h1)}</a></h2>
               <p style="margin:0;color:var(--text-secondary);font-size:0.93rem;">${escHtml(a.directAnswer)}</p>
@@ -484,7 +507,7 @@ export function buildBlogPages(): PageMeta[] {
     `
   };
 
-  const detailPages: PageMeta[] = BLOG_ARTICLES.map((a) => {
+  const detailPages: PageMeta[] = ALL_BLOG_ARTICLES.map((a) => {
     const from = `blog/${a.slug}/index.html`;
     const toc = [
       ...a.sections.map((s) => ({ id: s.id, label: s.heading })),
@@ -569,7 +592,7 @@ export function buildBlogPages(): PageMeta[] {
                   .join("")}
                 ${a.relatedGuideSlugs
                   .map((gs) => {
-                    const g = GUIDES.find((x) => x.slug === gs);
+                    const g = ALL_GUIDES.find((x) => x.slug === gs);
                     return g
                       ? `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `guides/${g.slug}/index.html`))}">教程：${escHtml(g.platform)}</a>`
                       : "";
@@ -696,7 +719,7 @@ export function buildGlossaryPages(): PageMeta[] {
               <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
                 ${item.relatedGuideSlugs
                   .map((gs) => {
-                    const g = GUIDES.find((x) => x.slug === gs);
+                    const g = ALL_GUIDES.find((x) => x.slug === gs);
                     return g
                       ? `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `guides/${g.slug}/index.html`))}">${escHtml(g.platform)} 教程</a>`
                       : "";
@@ -704,7 +727,7 @@ export function buildGlossaryPages(): PageMeta[] {
                   .join("")}
                 ${item.relatedBlogSlugs
                   .map((bs) => {
-                    const b = BLOG_ARTICLES.find((x) => x.slug === bs);
+                    const b = ALL_BLOG_ARTICLES.find((x) => x.slug === bs);
                     return b
                       ? `<a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `blog/${b.slug}/index.html`))}">${escHtml(b.h1)}</a>`
                       : "";

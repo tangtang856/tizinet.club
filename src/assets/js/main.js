@@ -97,4 +97,24 @@
       renderResults(searchInput.value);
     });
   }
+
+  var filterBtns = document.querySelectorAll("[data-filter-btn]");
+  if (filterBtns.length > 0) {
+    var filterCards = document.querySelectorAll("[data-filter-card]");
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetCat = btn.getAttribute("data-filter-btn");
+        filterBtns.forEach(function (b) {
+          b.classList.remove("btn-primary");
+          b.classList.add("btn-outline");
+        });
+        btn.classList.remove("btn-outline");
+        btn.classList.add("btn-primary");
+        filterCards.forEach(function (card) {
+          var cardCat = card.getAttribute("data-filter-card");
+          card.style.display = targetCat === "all" || cardCat === targetCat ? "" : "none";
+        });
+      });
+    });
+  }
 })();

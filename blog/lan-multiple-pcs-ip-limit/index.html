@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root-prefix="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>同一局域网多台电脑共用一个机场账号如何避免误触发限制？ - TiziNet.club</title>
+  <meta name="description" content="工作室或寝室同 Wi-Fi 下几台电脑同时运行客户端时，如何在设备并发数限额内合规、安全地配置节点。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tizinet.club/blog/lan-multiple-pcs-ip-limit/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TiziNet.club">
+  <meta property="og:title" content="同一局域网多台电脑共用一个机场账号如何避免误触发限制？ - TiziNet.club">
+  <meta property="og:description" content="工作室或寝室同 Wi-Fi 下几台电脑同时运行客户端时，如何在设备并发数限额内合规、安全地配置节点。">
+  <meta property="og:url" content="https://tizinet.club/blog/lan-multiple-pcs-ip-limit/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="同一局域网多台电脑共用一个机场账号如何避免误触发限制？ - TiziNet.club">
+  <meta name="twitter:description" content="工作室或寝室同 Wi-Fi 下几台电脑同时运行客户端时，如何在设备并发数限额内合规、安全地配置节点。">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-02">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"同 Wi-Fi 下多台电脑使用同一套餐：并发限额与共用提示","description":"工作室或寝室同 Wi-Fi 下几台电脑同时运行客户端时，如何在设备并发数限额内合规、安全地配置节点。","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"TiziNet.club"},"publisher":{"@type":"Organization","name":"TiziNet.club"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizinet.club/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://tizinet.club/blog/"},{"@type":"ListItem","position":3,"name":"使用技巧","item":"https://tizinet.club/blog/lan-multiple-pcs-ip-limit/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>TiziNet.club</span>
+        <span class="logo-tag">透明资讯</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../recommend/index.html">机场推荐</a>
+        <a href="../../ranking/overall/index.html">机场排行</a>
+        <a href="../../review/index.html">机场评测</a>
+        <a href="../../compare/index.html">机场对比</a>
+        <a href="../../guides/index.html">使用教程</a>
+        <a href="../index.html" class="is-active">博客文章</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="search-open-btn" class="btn-search" type="button" aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button id="mobile-menu-toggle" class="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a>
+      <a href="../../recommend/index.html">机场推荐</a>
+      <a href="../../ranking/overall/index.html">机场排行</a>
+      <a href="../../review/index.html">机场评测</a>
+      <a href="../../compare/index.html">机场对比</a>
+      <a href="../../guides/index.html">使用教程</a>
+      <a href="../index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../index.html">博客文章</a> <span aria-hidden="true">/</span> <span aria-current="page">使用技巧</span></nav>
+    
+        <header class="page-header">
+          <div class="container">
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <span class="badge badge-blue">使用技巧</span>
+              <span class="badge">发布：2026-12-02</span>
+              <span class="badge">更新：2026-12-02</span>
+            </div>
+            <h1>同 Wi-Fi 下多台电脑使用同一套餐：并发限额与共用提示</h1>
+          </div>
+        </header>
+        <div class="container article-layout">
+          <article class="article-body">
+            <div class="callout callout-info">
+              <div class="callout-title">核心结论速览</div>
+              <p style="margin:0;">如果只有个人 2–4 台设备，在每台设备上正常登录即可（如 4–6 台或 5–8 台设备档位均够用）；若宿舍或小团队多人高并发下载，请勿用单个 3–4 台限制的低端账号超限硬撑，应选购高并发档位或各自独立购买低门槛月付账号（低至 ¥4.9–¥8/月）。</p>
+            </div>
+            <section id="cost-math">
+              <h2>一、人均独立账号往往更稳更便宜</h2>
+              <p>如微风网络 ¥8/200GB 或飞V ¥4.9/100GB 本身月费已极低，每人独立账号既不会互相抢带宽、也不用担心触犯合租审计被封。</p>
+            </section>
+            
+            <section id="related">
+              <h2>关联专题、教程与参考来源</h2>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+                <a class="btn btn-outline btn-sm" href="../../recommend/budget/index.html">专题：低预算机场</a><a class="btn btn-outline btn-sm" href="../../recommend/premium/index.html">专题：高端专线</a>
+                <a class="btn btn-outline btn-sm" href="../../guides/lan-sharing-proxy/index.html">教程：通用配置</a>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-muted);">参考来源：TiziNet.club 设备并发管理建议</p>
+            </section>
+          </article>
+          <aside class="sidebar" aria-label="文章侧边栏">
+    <div class="sidebar-box">
+      <h3>文章目录</h3>
+      <ul class="toc-list">
+        <li><a href="#cost-math">一、人均独立账号往往更稳更便宜</a></li><li><a href="#related">关联专题与参考</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>相关推荐专题</h3>
+      <ul class="side-links">
+        <li><a href="../../recommend/budget/index.html">低预算机场推荐</a></li><li><a href="../../recommend/premium/index.html">高端专线推荐</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>站内延伸与最新更新</h3>
+      <ul class="side-links">
+        <li><a href="../../glossary/traffic-multiplier/index.html">百科：流量倍率</a></li>
+        <li><a href="../../ranking/overall/index.html">2026 综合排行榜</a></li>
+        <li><a href="../../ranking/value/index.html">性价比排行榜（每 GB 折算）</a></li>
+        <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+      </ul>
+    </div>
+  </aside>
+        </div>
+      
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">TiziNet.club · 机场与 VPN 节点资讯门户</h2>
+          <p style="margin:0;font-size:0.88rem;line-height:1.65;">
+            专注整理中文机场节点、VPN 套餐参数、客户端配置教程与选型方法论。所有参数均区分「公开/官方资料」「编辑整理」与「尚未核实」，不发布虚构测速与虚假用户评价。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">资料与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../../review/index.html">独立机场评测</a></li>
+            <li><a href="../index.html">选型指南文章</a></li>
+            <li><a href="../../glossary/index.html">网络知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">站点规范与合规</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分依据</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 TiziNet.club（https://tizinet.club）</span>
+        <span>最近构建核验日期：2026-12-02</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-top">
+        <input id="site-search-input" type="search" placeholder="搜索机场、教程、协议或关键词（如：性价比、IEPL、小火箭）..." aria-label="搜索关键词">
+        <button id="search-close-btn" class="btn btn-outline btn-sm" type="button">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/site-data.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  
+</body>
+</html>
