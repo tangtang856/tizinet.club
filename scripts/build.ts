@@ -143,11 +143,59 @@ function generateSitemaps(pages: PageMeta[]): {
   };
 }
 
+const GENERATED_DIRS = [
+  "assets",
+  "recommend",
+  "ranking",
+  "airport",
+  "review",
+  "compare",
+  "guides",
+  "blog",
+  "glossary",
+  "about",
+  "contact",
+  "editorial-policy",
+  "privacy-policy",
+  "disclaimer"
+];
+
+function writeTargetSite(
+  targetDir: string,
+  pages: PageMeta[],
+  siteDataJs: string,
+  robotsTxt: string,
+  sitemapIndexXml: string,
+  sitemapUrlsXml: string,
+  cfHeaders: string
+): void {
+  copyDir(SRC_ASSETS, path.join(targetDir, "assets"));
+
+  const siteDataPath = path.join(targetDir, "assets", "js", "site-data.js");
+  ensureDir(path.dirname(siteDataPath));
+  fs.writeFileSync(siteDataPath, siteDataJs, "utf-8");
+
+  for (const page of pages) {
+    const outPath = path.join(targetDir, page.fileRelPath);
+    ensureDir(path.dirname(outPath));
+    fs.writeFileSync(outPath, renderLayout(page), "utf-8");
+  }
+
+  fs.writeFileSync(path.join(targetDir, "robots.txt"), robotsTxt, "utf-8");
+  fs.writeFileSync(path.join(targetDir, "sitemap-index.xml"), sitemapIndexXml, "utf-8");
+  fs.writeFileSync(path.join(targetDir, "sitemap-0.xml"), sitemapUrlsXml, "utf-8");
+  fs.writeFileSync(path.join(targetDir, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, "utf-8");
+  fs.writeFileSync(path.join(targetDir, "_headers"), cfHeaders, "utf-8");
+}
+
 function main(): void {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   ensureDir(DIST_DIR);
 
-  copyDir(SRC_ASSETS, path.join(DIST_DIR, "assets"));
+  // Clean only previously generated site folders in ROOT without touching src/scripts/docs/node_modules
+  for (const dirName of GENERATED_DIRS) {
+    fs.rmSync(path.join(ROOT, dirName), { recursive: true, force: true });
+  }
 
   const pages: PageMeta[] = [
     buildHomePage(),
@@ -163,19 +211,8 @@ function main(): void {
     ...buildTrustAndSystemPages()
   ];
 
-  // Write unified static JS data bundle (works on file:// & https://)
-  const siteDataPath = path.join(DIST_DIR, "assets", "js", "site-data.js");
-  ensureDir(path.dirname(siteDataPath));
-  fs.writeFileSync(siteDataPath, buildSiteDataJs(pages), "utf-8");
+  const siteDataJs = buildSiteDataJs(pages);
 
-  // Write HTML pages
-  for (const page of pages) {
-    const outPath = path.join(DIST_DIR, page.fileRelPath);
-    ensureDir(path.dirname(outPath));
-    fs.writeFileSync(outPath, renderLayout(page), "utf-8");
-  }
-
-  // Write robots.txt
   const robotsTxt = [
     "User-agent: *",
     "Allow: /",
@@ -184,17 +221,9 @@ function main(): void {
     `Sitemap: ${SITE_DOMAIN}/sitemap-index.xml`,
     ""
   ].join("\n");
-  fs.writeFileSync(path.join(DIST_DIR, "robots.txt"), robotsTxt, "utf-8");
 
-  // Write Sitemaps
   const { sitemapIndexXml, sitemapUrlsXml, urlCount } = generateSitemaps(pages);
-  fs.writeFileSync(path.join(DIST_DIR, "sitemap-index.xml"), sitemapIndexXml, "utf-8");
-  fs.writeFileSync(path.join(DIST_DIR, "sitemap-0.xml"), sitemapUrlsXml, "utf-8");
 
-  // Write IndexNow key verification file
-  fs.writeFileSync(path.join(DIST_DIR, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY, "utf-8");
-
-  // Write Cloudflare Pages _headers
   const cfHeaders = `/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -202,10 +231,12 @@ function main(): void {
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 `;
-  fs.writeFileSync(path.join(DIST_DIR, "_headers"), cfHeaders, "utf-8");
+
+  writeTargetSite(DIST_DIR, pages, siteDataJs, robotsTxt, sitemapIndexXml, sitemapUrlsXml, cfHeaders);
+  writeTargetSite(ROOT, pages, siteDataJs, robotsTxt, sitemapIndexXml, sitemapUrlsXml, cfHeaders);
 
   console.log(
-    `[build] Built ${pages.length} static HTML pages (${urlCount} indexable URLs in sitemap-0.xml) -> dist/`
+    `[build] Built ${pages.length} static HTML pages (${urlCount} indexable URLs in sitemap-0.xml) -> root & dist/`
   );
 }
 

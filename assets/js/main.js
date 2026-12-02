@@ -1,0 +1,100 @@
+(function () {
+  var rootPrefix = document.documentElement.getAttribute("data-root-prefix") || "";
+  var menuBtn = document.getElementById("mobile-menu-toggle");
+  var mobileDrawer = document.getElementById("mobile-drawer");
+  if (menuBtn && mobileDrawer) {
+    menuBtn.addEventListener("click", function () {
+      var expanded = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      mobileDrawer.classList.toggle("is-open", !expanded);
+    });
+  }
+
+  var searchModal = document.getElementById("search-modal");
+  var searchOpenBtn = document.getElementById("search-open-btn");
+  var searchCloseBtn = document.getElementById("search-close-btn");
+  var searchInput = document.getElementById("site-search-input");
+  var searchResults = document.getElementById("site-search-results");
+
+  function closeSearch() {
+    if (searchModal) {
+      searchModal.classList.remove("is-open");
+      searchModal.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  function renderResults(query) {
+    if (!searchResults) return;
+    var index = (window.__TIZINET_DATA__ && window.__TIZINET_DATA__.searchIndex) || [];
+    var q = (query || "").trim().toLowerCase();
+    var matches = q
+      ? index.filter(function (item) {
+          return (
+            item.title.toLowerCase().indexOf(q) !== -1 ||
+            item.summary.toLowerCase().indexOf(q) !== -1 ||
+            item.category.toLowerCase().indexOf(q) !== -1
+          );
+        })
+      : index.slice(0, 8);
+
+    if (matches.length === 0) {
+      searchResults.innerHTML = '<div style="padding:1rem;color:#64748b;">未找到匹配内容，请尝试其他关键词（如：性价比、IEPL、小火箭、Just My Socks）。</div>';
+      return;
+    }
+
+    searchResults.innerHTML = matches
+      .slice(0, 12)
+      .map(function (item) {
+        var href = rootPrefix + item.relPath;
+        return (
+          '<a class="search-result-item" href="' +
+          href +
+          '"><strong>' +
+          escapeHtml(item.title) +
+          "</strong><small>" +
+          escapeHtml(item.category) +
+          " · " +
+          escapeHtml(item.summary) +
+          "</small></a>"
+        );
+      })
+      .join("");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  if (searchOpenBtn && searchModal) {
+    searchOpenBtn.addEventListener("click", function () {
+      searchModal.classList.add("is-open");
+      searchModal.setAttribute("aria-hidden", "false");
+      renderResults(searchInput ? searchInput.value : "");
+      if (searchInput) searchInput.focus();
+    });
+  }
+
+  if (searchCloseBtn) {
+    searchCloseBtn.addEventListener("click", closeSearch);
+  }
+
+  if (searchModal) {
+    searchModal.addEventListener("click", function (e) {
+      if (e.target === searchModal) closeSearch();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeSearch();
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      renderResults(searchInput.value);
+    });
+  }
+})();

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root-prefix="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>机场稳定性排行榜：基于线路架构与运维容灾的公开评估 - TiziNet.club</title>
+  <meta name="description" content="不编造延迟数字，仅依据公开传输架构（IEPL 专线、CN2 GIA、自动换 IP、分组限速机制）评估机场与 VPN 节点稳定性。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tizinet.club/ranking/stable/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TiziNet.club">
+  <meta property="og:title" content="机场稳定性排行榜：基于线路架构与运维容灾的公开评估 - TiziNet.club">
+  <meta property="og:description" content="不编造延迟数字，仅依据公开传输架构（IEPL 专线、CN2 GIA、自动换 IP、分组限速机制）评估机场与 VPN 节点稳定性。">
+  <meta property="og:url" content="https://tizinet.club/ranking/stable/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="机场稳定性排行榜：基于线路架构与运维容灾的公开评估 - TiziNet.club">
+  <meta name="twitter:description" content="不编造延迟数字，仅依据公开传输架构（IEPL 专线、CN2 GIA、自动换 IP、分组限速机制）评估机场与 VPN 节点稳定性。">
+  
+  
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"机场稳定性架构评估榜","itemListElement":[{"@type":"ListItem","position":1,"name":"WgetCloud（微基云）","url":"https://tizinet.club/review/wgetcloud/"},{"@type":"ListItem","position":2,"name":"FlowerCloud（花云）","url":"https://tizinet.club/review/flowercloud/"},{"@type":"ListItem","position":3,"name":"Just My Socks","url":"https://tizinet.club/review/just-my-socks/"},{"@type":"ListItem","position":4,"name":"TAG 机场","url":"https://tizinet.club/review/tag-vpn/"},{"@type":"ListItem","position":5,"name":"魔戒机场（MoJie）","url":"https://tizinet.club/review/mojie/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizinet.club/"},{"@type":"ListItem","position":2,"name":"稳定性排行榜","item":"https://tizinet.club/ranking/stable/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>TiziNet.club</span>
+        <span class="logo-tag">透明资讯</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../recommend/index.html">机场推荐</a>
+        <a href="../overall/index.html" class="is-active">机场排行</a>
+        <a href="../../review/index.html">机场评测</a>
+        <a href="../../compare/index.html">机场对比</a>
+        <a href="../../guides/index.html">使用教程</a>
+        <a href="../../blog/index.html">博客文章</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="search-open-btn" class="btn-search" type="button" aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button id="mobile-menu-toggle" class="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a>
+      <a href="../../recommend/index.html">机场推荐</a>
+      <a href="../overall/index.html">机场排行</a>
+      <a href="../../review/index.html">机场评测</a>
+      <a href="../../compare/index.html">机场对比</a>
+      <a href="../../guides/index.html">使用教程</a>
+      <a href="../../blog/index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">稳定性排行榜</span></nav>
+    
+      <header class="page-header">
+        <div class="container">
+          <span class="badge badge-blue">架构评估 · 更新日期 2026-12-02</span>
+          <h1>机场稳定性评估与排行（基于公开线路架构）</h1>
+          <p class="section-subtitle">因本站尚未采集跨省三网连续实测丢包率，本榜严格依据公开线路冗余与防拥塞机制进行排序。</p>
+        </div>
+      </header>
+      <section class="section">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;">
+      <a class="btn btn-outline btn-sm" href="../overall/index.html">综合排行榜</a><a class="btn btn-outline btn-sm" href="../value/index.html">性价比排行榜</a><a class="btn btn-outline btn-sm" href="../budget/index.html">低预算排行榜</a><span class="btn btn-primary btn-sm">稳定性架构榜</span>
+    </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">真实性声明</div>
+            <p style="margin:0;">任何第三方博客宣称的“100% 不断线”都不可轻信。下面排序依据公开架构设计（如 IEPL 内网专线、用户分组限速、IP 自动替换），购买重要用途主力机场时仍强烈建议搭配一个备用按量机场。</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>品牌</th>
+                  <th>公开线路架构</th>
+                  <th>容灾与抗拥塞机制</th>
+                  <th>运营与核验说明</th>
+                  <th>独立评测</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#1</strong></td>
+                  <td><a href="../../airport/wgetcloud/index.html"><strong>WgetCloud（微基云）</strong></a></td>
+                  <td>BGP 多线入口 + IEPL 国际内网专线 / GA 加速</td>
+                  <td>用户分组隔离 + 单节点约 200Mbps 动态限速防止晚高峰抢占</td>
+                  <td>成立于 2021 年，专注商务稳定路线（本地实测延迟尚未采集）</td>
+                  <td><a class="btn btn-outline btn-sm" href="../../review/wgetcloud/index.html">查看评测</a></td>
+                </tr>
+                <tr>
+                  <td><strong>#2</strong></td>
+                  <td><a href="../../airport/flowercloud/index.html"><strong>FlowerCloud（花云）</strong></a></td>
+                  <td>多省 BGP 智能中转 + 全线 IEPL 国际专线</td>
+                  <td>订阅开关防探测机制 + 多组专线入口热备</td>
+                  <td>成立于 2021 年左右，一线专线品牌（本地实测延迟尚未采集）</td>
+                  <td><a class="btn btn-outline btn-sm" href="../../review/flowercloud/index.html">查看评测</a></td>
+                </tr>
+                <tr>
+                  <td><strong>#3</strong></td>
+                  <td><a href="../../airport/just-my-socks/index.html"><strong>Just My Socks</strong></a></td>
+                  <td>多运营商 CN2 GIA / CMI+NTT 直连优化</td>
+                  <td>IP 被阻断后后台自动秒级切换新 IP，免人工运维</td>
+                  <td>BandwagonHost 官方直营多年（不含内网 IEPL，直连受骨干网波动影响）</td>
+                  <td><a class="btn btn-outline btn-sm" href="../../review/just-my-socks/index.html">查看评测</a></td>
+                </tr>
+                <tr>
+                  <td><strong>#4</strong></td>
+                  <td><a href="../../airport/tag-vpn/index.html"><strong>TAG 机场</strong></a></td>
+                  <td>IEPL 专线 + BGP 中转（Full Cone UDP）</td>
+                  <td>全球 100+ 地区多落地节点冗余，单个地区故障可快速切换</td>
+                  <td>约成立于 2016 年，老牌多节点服务商（本地实测延迟尚未采集）</td>
+                  <td><a class="btn btn-outline btn-sm" href="../../review/tag-vpn/index.html">查看评测</a></td>
+                </tr>
+                <tr>
+                  <td><strong>#5</strong></td>
+                  <td><a href="../../airport/mojie/index.html"><strong>魔戒机场（MoJie）</strong></a></td>
+                  <td>公网隧道中转 + 直连节点</td>
+                  <td>主备节点切换，适合作为主力专线之外的低成本备用防失联方案</td>
+                  <td>公网中转在特殊时期抗抖动能力通常弱于 IEPL 专线（尚未实测）</td>
+                  <td><a class="btn btn-outline btn-sm" href="../../review/mojie/index.html">查看评测</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">TiziNet.club · 机场与 VPN 节点资讯门户</h2>
+          <p style="margin:0;font-size:0.88rem;line-height:1.65;">
+            专注整理中文机场节点、VPN 套餐参数、客户端配置教程与选型方法论。所有参数均区分「公开/官方资料」「编辑整理」与「尚未核实」，不发布虚构测速与虚假用户评价。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../overall/index.html">综合排行榜</a></li>
+            <li><a href="../value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">资料与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../../review/index.html">独立机场评测</a></li>
+            <li><a href="../../blog/index.html">选型指南文章</a></li>
+            <li><a href="../../glossary/index.html">网络知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">站点规范与合规</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分依据</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 TiziNet.club（https://tizinet.club）</span>
+        <span>最近构建核验日期：2026-12-02</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-top">
+        <input id="site-search-input" type="search" placeholder="搜索机场、教程、协议或关键词（如：性价比、IEPL、小火箭）..." aria-label="搜索关键词">
+        <button id="search-close-btn" class="btn btn-outline btn-sm" type="button">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/site-data.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  
+</body>
+</html>
