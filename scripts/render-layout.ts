@@ -1,3 +1,6 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import {
   BUILD_DATE,
   SITE_DOMAIN,
@@ -7,6 +10,17 @@ import {
   relPath,
   rootPrefix
 } from "./site-config";
+
+function assetVersion(relAsset: string): string {
+  const full = path.join(process.cwd(), relAsset);
+  if (!fs.existsSync(full)) return BUILD_DATE;
+  return crypto.createHash("sha256").update(fs.readFileSync(full)).digest("hex").slice(0, 10);
+}
+
+const CSS_VERSION = assetVersion("src/assets/css/style.css");
+const MAIN_JS_VERSION = assetVersion("src/assets/js/main.js");
+const COMPARE_JS_VERSION = assetVersion("src/assets/js/compare.js");
+const SITE_DATA_VERSION = `${BUILD_DATE}-${CSS_VERSION.slice(0, 6)}`;
 
 export interface BreadcrumbItem {
   label: string;
@@ -89,10 +103,10 @@ export function renderLayout(meta: PageMeta): string {
 
   const prefix = rootPrefix(fileRelPath);
   const canonical = canonicalFor(fileRelPath);
-  const cssHref = relPath(fileRelPath, "assets/css/style.css");
+  const cssHref = `${relPath(fileRelPath, "assets/css/style.css")}?v=${CSS_VERSION}`;
   const faviconHref = relPath(fileRelPath, "assets/images/favicon.svg");
-  const siteDataSrc = relPath(fileRelPath, "assets/js/site-data.js");
-  const mainJsSrc = relPath(fileRelPath, "assets/js/main.js");
+  const siteDataSrc = `${relPath(fileRelPath, "assets/js/site-data.js")}?v=${SITE_DATA_VERSION}`;
+  const mainJsSrc = `${relPath(fileRelPath, "assets/js/main.js")}?v=${MAIN_JS_VERSION}`;
 
   const bc = renderBreadcrumb(fileRelPath, breadcrumbs);
   const allSchemas = [...schemas];
@@ -115,7 +129,10 @@ export function renderLayout(meta: PageMeta): string {
   ).join("\n      ");
 
   const extraScriptTags = extraScripts
-    .map((s) => `<script src="${escHtml(relPath(fileRelPath, s))}" defer></script>`)
+    .map((s) => {
+      const ver = s.endsWith("compare.js") ? COMPARE_JS_VERSION : MAIN_JS_VERSION;
+      return `<script src="${escHtml(relPath(fileRelPath, s))}?v=${ver}" defer></script>`;
+    })
     .join("\n  ");
 
   return `<!DOCTYPE html>

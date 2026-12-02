@@ -902,22 +902,28 @@ pre {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 680px;
+  min-width: 0;
   font-size: 0.9rem;
 }
 
 th, td {
-  padding: 0.82rem 0.92rem;
+  padding: 0.78rem 0.85rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+}
+
+.article-body .table-wrap th,
+.article-body .table-wrap td {
+  padding: 0.65rem 0.68rem;
+  font-size: 0.86rem;
 }
 
 th {
   background: var(--bg-muted);
   font-weight: 700;
   color: var(--text-primary);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 tr:last-child td {
@@ -926,6 +932,102 @@ tr:last-child td {
 
 tbody tr:hover {
   background: #f5f9f7;
+}
+
+/* Node Benchmark List (Framed Bento Cards, No Horizontal Scroll) */
+.bench-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.bench-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bench-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.bench-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 1.05rem;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.bench-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.7rem;
+  min-width: 0;
+}
+
+.bench-region {
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.bench-dc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.bench-highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.bench-speed {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--accent-text);
+  background: var(--bg-emerald-soft);
+  border: 1px solid var(--emerald-border);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.bench-metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 2fr);
+  gap: 0.65rem;
+  padding: 0.85rem 1.05rem;
+}
+
+.bench-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 0.5rem 0.68rem;
+}
+
+.bench-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.bench-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 /* Glossary Compact List */
@@ -1429,6 +1531,12 @@ select.form-select, input.form-input {
   }
   .article-body {
     padding: 1.25rem 1.1rem;
+  }
+  .bench-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bench-metric-wide {
+    grid-column: 1 / -1;
   }
   .pager-nav {
     grid-template-columns: 1fr;

@@ -227,7 +227,7 @@ function main(): void {
   const { sitemapIndexXml, sitemapUrlsXml, urlCount } = generateSitemaps(pages);
 
   const cfHeaders = `/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /*
   X-Content-Type-Options: nosniff
