@@ -109,9 +109,9 @@ export const GUIDES: GuideItem[] = [
     ],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy", "traffic-multiplier"],
     relatedTopicSlugs: ["beginner", "stable"],
-    sources: ["Clash Verge Rev 官方 GitHub 开源文档（2026-12 核验）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    sources: ["Clash Verge Rev 官方 GitHub 开源文档（2027-12 核验）"],
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "android",
@@ -159,8 +159,8 @@ export const GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2", "tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["beginner", "budget"],
     sources: ["sing-box 官方中文文档（https://sing-box.sagernet.org/zh/）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ios",
@@ -204,9 +204,9 @@ export const GUIDES: GuideItem[] = [
     ],
     relatedGlossarySlugs: ["traffic-multiplier", "shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["beginner", "streaming"],
-    sources: ["iOS 网络扩展机制与 Shadowrocket 公开配置规范整理（2026-12 核验）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    sources: ["iOS 网络扩展机制与 Shadowrocket 公开配置规范整理（2027-12 核验）"],
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "macos",
@@ -249,9 +249,9 @@ export const GUIDES: GuideItem[] = [
     ],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy", "iepl-iplc"],
     relatedTopicSlugs: ["premium", "ai"],
-    sources: ["Clash Verge Rev GitHub Releases 架构说明（2026-12 核验）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    sources: ["Clash Verge Rev GitHub Releases 架构说明（2027-12 核验）"],
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "subscription-and-rules",
@@ -292,9 +292,9 @@ export const GUIDES: GuideItem[] = [
     ],
     relatedGlossarySlugs: ["traffic-multiplier", "shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["ai", "stable"],
-    sources: ["Mihomo / sing-box 规则分流公开配置规范（2026-12 核验）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    sources: ["Mihomo / sing-box 规则分流公开配置规范（2027-12 核验）"],
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];
 
@@ -361,9 +361,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedTopicSlugs: ["beginner", "stable"],
     relatedGuideSlugs: ["windows", "ios"],
     relatedGlossarySlugs: ["iepl-iplc", "traffic-multiplier"],
-    sources: ["TiziNet.club 编辑部公开选型评估框架（2026-12）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    sources: ["TiziNet.club 编辑部公开选型评估框架（2027-12）"],
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "per-gb-cost-and-multiplier",
@@ -406,8 +406,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["各品牌公开套餐规则整理与 TiziNet.club 成本折算模型"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "iepl-vs-cn2-gia-vs-direct",
@@ -445,8 +445,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedGuideSlugs: ["macos", "windows"],
     relatedGlossarySlugs: ["iepl-iplc", "cn2-gia"],
     sources: ["中国电信 AS4809 公开架构资料及网络传输基础科普"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "monthly-vs-annual-risk",
@@ -484,8 +484,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["TiziNet.club 编辑部用户风险提示指南"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ai-and-streaming-ip-guide",
@@ -524,8 +524,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["OpenAI 支持地区公开说明与网络 IP 归属基础原理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];
 
@@ -557,8 +557,8 @@ export const GLOSSARY: GlossaryItem[] = [
     relatedGuideSlugs: ["windows", "macos"],
     relatedBlogSlugs: ["iepl-vs-cn2-gia-vs-direct"],
     sources: ["电信专线网络架构基础资料"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "cn2-gia",
@@ -581,8 +581,8 @@ export const GLOSSARY: GlossaryItem[] = [
     relatedGuideSlugs: ["windows", "ios"],
     relatedBlogSlugs: ["iepl-vs-cn2-gia-vs-direct"],
     sources: ["AS4809 路由公开技术资料"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "traffic-multiplier",
@@ -605,8 +605,8 @@ export const GLOSSARY: GlossaryItem[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedBlogSlugs: ["per-gb-cost-and-multiplier"],
     sources: ["主流商业机场面板计费通则整理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "tun-mode-and-system-proxy",
@@ -629,8 +629,8 @@ export const GLOSSARY: GlossaryItem[] = [
     relatedGuideSlugs: ["windows", "macos", "android"],
     relatedBlogSlugs: ["how-to-choose-vpn-airport"],
     sources: ["Mihomo / sing-box 客户端官方配置文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "shadowsocks-trojan-hysteria2",
@@ -655,7 +655,7 @@ export const GLOSSARY: GlossaryItem[] = [
     relatedGuideSlugs: ["android", "ios", "windows"],
     relatedBlogSlugs: ["how-to-choose-vpn-airport"],
     sources: ["sing-box / Mihomo 开源协议文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];

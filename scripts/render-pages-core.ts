@@ -107,8 +107,8 @@ export function buildHomePage(): PageMeta {
     <section class="hero">
       <div class="container hero-bento">
         <div class="hero-main">
-          <span class="hero-badge">2026 中文透明选型档案 · 更新于 ${BUILD_DATE}</span>
-          <h1>2026 机场推荐与 VPN 节点选型指南</h1>
+          <span class="hero-badge">2027 中文透明选型档案 · 更新于 ${BUILD_DATE}</span>
+          <h1>2027 机场推荐与 VPN 节点选型指南</h1>
           <p class="hero-lead">
             TiziNet.club 聚焦<strong>机场推荐</strong>、<strong>机场节点</strong>、<strong>性价比机场</strong>与<strong>梯子推荐</strong>等核心选型需求，汇总 14 家主流 <strong>VPN 机场</strong> 的真实套餐、每 GB 折算成本、节点延迟测速参考及全平台开源客户端教程，帮你避开年付套路。
           </p>
@@ -118,7 +118,7 @@ export function buildHomePage(): PageMeta {
             <a class="btn btn-outline" href="${escHtml(relPath(from, "compare/index.html"))}">横向对比工具</a>
           </div>
           <div class="hero-note">
-            <strong>透明准则：</strong>严禁虚构评分；所有价格与节点参考测速均提取自公开档案（2026-12-02 核对），月付、年付折算与不限时按量严格分离对比。
+            <strong>透明准则：</strong>严禁虚构评分；所有价格与节点参考测速均提取自公开档案（2027-12-02 核对），月付、年付折算与不限时按量严格分离对比。
           </div>
         </div>
 
@@ -219,7 +219,7 @@ export function buildHomePage(): PageMeta {
         <div class="section-head">
           <div>
             <span class="section-kicker">Verified Matrix</span>
-            <h2 class="section-title">2026 综合排行榜（#1 – #14）</h2>
+            <h2 class="section-title">2027 综合排行榜（#1 – #14）</h2>
             <p class="section-subtitle">涵盖参考价格、流量、线路架构、协议并发、优惠码与测速档案入口</p>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
@@ -457,7 +457,7 @@ export function buildHomePage(): PageMeta {
 
   return {
     fileRelPath: from,
-    title: "TiziNet.club - 2026 中文机场推荐、VPN 节点资料库与性价比机场对比指南",
+    title: "TiziNet.club - 2027 中文机场推荐、VPN 节点资料库与性价比机场对比指南",
     description:
       "面向中文用户的机场推荐、VPN 节点与性价比机场选型门户：提供 14 家品牌透明数据库、节点测速参考、每 GB 成本排行榜、横向对比工具、100 篇选型文章与 30 篇实操教程。",
     keywords: "机场推荐,机场节点,性价比机场,梯子推荐,vpn,vpn机场,vpn节点,vpn推荐",
@@ -479,7 +479,7 @@ export function buildHomePage(): PageMeta {
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "TiziNet.club 2026 综合机场推荐列表",
+        name: "TiziNet.club 2027 综合机场推荐列表",
         itemListElement: overall.map((item) => ({
           "@type": "ListItem",
           position: item.rank,
@@ -667,9 +667,9 @@ export function buildRankingPages(): PageMeta[] {
 
   const overallPage: PageMeta = {
     fileRelPath: "ranking/overall/index.html",
-    title: "2026 VPN 机场综合排行榜：公开参数与架构透明度对比 - TiziNet.club",
+    title: "2027 VPN 机场综合排行榜：公开参数与架构透明度对比 - TiziNet.club",
     description:
-      "基于线路架构、资料透明度、付费灵活度与客户端兼容性 4 项公开可核验维度评分的 2026 机场综合排行榜，不含虚构测速。",
+      "基于线路架构、资料透明度、付费灵活度与客户端兼容性 4 项公开可核验维度评分的 2027 机场综合排行榜，不含虚构测速。",
     activeNav: "ranking",
     breadcrumbs: [
       { label: "首页", targetFile: "index.html" },
@@ -680,7 +680,7 @@ export function buildRankingPages(): PageMeta[] {
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "2026 机场综合排行榜",
+        name: "2027 机场综合排行榜",
         itemListElement: overall.map((r) => ({
           "@type": "ListItem",
           position: r.rank,
@@ -693,7 +693,7 @@ export function buildRankingPages(): PageMeta[] {
       <header class="page-header">
         <div class="container">
           <span class="badge badge-blue">更新日期：${BUILD_DATE}</span>
-          <h1>2026 VPN 机场综合排行榜（公开资料维度评价）</h1>
+          <h1>2027 VPN 机场综合排行榜（公开资料维度评价）</h1>
           <p class="section-subtitle">公开评分规则，不使用未采集的虚构测速结果；未核实品牌自动排除在排序之外。</p>
         </div>
       </header>
@@ -784,9 +784,9 @@ export function buildRankingPages(): PageMeta[] {
 
   const valuePage: PageMeta = {
     fileRelPath: "ranking/value/index.html",
-    title: "2026 性价比机场排行榜：每 GB 成本与倍率折算方法 - TiziNet.club",
+    title: "2027 性价比机场排行榜：每 GB 成本与倍率折算方法 - TiziNet.club",
     description:
-      "严格区分月付、长周期与不限时按量计费，并按流量倍率自动折算真实每 GB 单价的 2026 性价比机场排行榜。",
+      "严格区分月付、长周期与不限时按量计费，并按流量倍率自动折算真实每 GB 单价的 2027 性价比机场排行榜。",
     activeNav: "ranking",
     breadcrumbs: [
       { label: "首页", targetFile: "index.html" },
@@ -797,7 +797,7 @@ export function buildRankingPages(): PageMeta[] {
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: "2026 性价比机场排行榜（月付套餐）",
+        name: "2027 性价比机场排行榜（月付套餐）",
         itemListElement: value.monthlyPlans.map((r) => ({
           "@type": "ListItem",
           position: r.rank,
@@ -810,7 +810,7 @@ export function buildRankingPages(): PageMeta[] {
       <header class="page-header">
         <div class="container">
           <span class="badge badge-blue">自动折算模型 · 更新日期 ${BUILD_DATE}</span>
-          <h1>2026 性价比机场排行榜（按可核验每 GB 成本排序）</h1>
+          <h1>2027 性价比机场排行榜（按可核验每 GB 成本排序）</h1>
           <p class="section-subtitle">公式：每 GB 单价 = 周期价格(折合人民币) ÷（实际可用流量 ÷ 倍率）。绝不把不限时按量包直接当作月付套餐混排。</p>
         </div>
       </header>
@@ -990,7 +990,7 @@ export function buildRankingPages(): PageMeta[] {
 
   const rankingHub: PageMeta = {
     fileRelPath: "ranking/index.html",
-    title: "2026 机场排行榜中心：综合榜、性价比榜、低预算榜与稳定性榜 - TiziNet.club",
+    title: "2027 机场排行榜中心：综合榜、性价比榜、低预算榜与稳定性榜 - TiziNet.club",
     description:
       "TiziNet.club 四大维度的机场与 VPN 节点排行榜入口：综合排行榜、每 GB 性价比榜、低预算榜与线路稳定性架构榜。",
     activeNav: "ranking",
@@ -999,7 +999,7 @@ export function buildRankingPages(): PageMeta[] {
       <header class="page-header">
         <div class="container">
           <span class="badge badge-blue">透明排行体系 · 更新 ${BUILD_DATE}</span>
-          <h1>2026 机场与 VPN 节点排行榜中心</h1>
+          <h1>2027 机场与 VPN 节点排行榜中心</h1>
           <p class="section-subtitle">每个榜单均公开排序依据，并剔除尚未核实的数据条目。</p>
         </div>
       </header>
@@ -1037,7 +1037,7 @@ export function renderNodeBenchmarkSection(slug: string): string {
   return `
     <h2 style="margin-top:2rem;">节点线路与测速参考数据表（公开参考档案）</h2>
     <p style="font-size:0.9rem;color:var(--text-muted);margin:0 0 0.75rem;">
-      数据来源：提取自 <code>jiediantuijian.shop</code> 公开节点测速记录（2026-12-02 核对），仅供参考对比；实际体验与您本地三网运营商、宽带速率及晚高峰并发相关。
+      数据来源：提取自 <code>jiediantuijian.shop</code> 公开节点测速记录（2027-12-02 核对），仅供参考对比；实际体验与您本地三网运营商、宽带速率及晚高峰并发相关。
     </p>
     <div class="table-wrap">
       <table>

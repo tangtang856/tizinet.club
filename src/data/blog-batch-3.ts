@@ -23,8 +23,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["lan-sharing-proxy", "windows-clash-tun"],
     relatedGlossarySlugs: ["iepl-iplc", "shadowsocks-trojan-hysteria2"],
     sources: ["游戏网络 UDP 传输与专线架构常识"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "family-multi-device-streaming-plan",
@@ -48,8 +48,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["router-openwrt-passwall", "android-tv-box"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["家庭多终端流量估算及设备并发规则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "hotel-public-wifi-vpn-security",
@@ -73,8 +73,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["ios", "android"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["Wi-Fi Captive Portal 认证机制与加密隧道原理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "mobile-hotspot-sharing-proxy",
@@ -98,8 +98,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["lan-sharing-proxy", "windows"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["iOS / Android 个人热点网络路由隔离机制"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "wifi-to-5g-network-switch-reconnect",
@@ -123,8 +123,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["android-keep-alive", "ios-shadowrocket-sub-update"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["移动端网络切换（Wi-Fi to Cellular）Socket 重建机制"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "why-cloudflare-shows-captcha",
@@ -148,8 +148,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["Cloudflare IP Reputation 与 WAF 触发基础原理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "lan-multiple-pcs-ip-limit",
@@ -173,8 +173,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["lan-sharing-proxy"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["TiziNet.club 设备并发管理建议"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "native-ip-vs-dns-unlock-difference",
@@ -198,8 +198,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["流媒体解锁通用代理架构解析"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "dns-leak-and-dns-poisoning-explained",
@@ -223,8 +223,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["dns-fakeip-vs-redir"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Mihomo DNS 调度机制与 DoH/DoT 标准"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "fake-ip-pros-and-lan-issues",
@@ -248,8 +248,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["dns-fakeip-vs-redir"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["RFC 2544 (198.18.0.0/15) 与 Mihomo Fake-IP 文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "rule-vs-global-vs-direct-modes",
@@ -273,8 +273,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules", "windows"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Clash / Mihomo 运行模式官方说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "why-domestic-apps-slow-with-proxy",
@@ -298,8 +298,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["android-per-app-proxy", "subscription-and-rules"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["客户端连接日志排查指南"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "geoip-and-geosite-rules-explained",
@@ -323,8 +323,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["MetaCubeX meta-rules-dat 开源项目说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "open-source-vs-proprietary-clients",
@@ -348,8 +348,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "ios"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["开源软件安全审计通用原则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "avoid-unofficial-modified-clients",
@@ -373,8 +373,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "ios-apple-id-safety"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["开源软件供应链下载安全提示"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ios-shared-apple-id-lock-risk",
@@ -398,8 +398,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["ios-apple-id-safety", "ios"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["Apple 激活锁与设备安全官方说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "subconverter-when-do-you-need-it",
@@ -423,8 +423,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["Clash Verge Rev 本地覆写功能文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "url-test-vs-tcp-ping-difference",
@@ -448,8 +448,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-sub-update", "node-timeout-diagnosis"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["Mihomo / v2rayNG 测速实现源码说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "company-vpn-conflict-with-proxy",
@@ -473,8 +473,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["browser-switchyomega", "windows-clash-tun"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["企业 SSL VPN 与本地代理端口隔离实务"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "fix-no-internet-after-closing-proxy",
@@ -498,8 +498,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "macos"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Windows / macOS 系统 HTTP 代理开关重置方法"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "webrtc-ip-leak-prevention",
@@ -523,16 +523,16 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["windows-clash-tun"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["W3C WebRTC ICE/STUN 网络路径说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
-    slug: "2026-personal-proxy-selection-framework",
+    slug: "2027-personal-proxy-selection-framework",
     category: "选型指南",
-    seoTitle: "2026 个人跨境网络选型总框架：预算、客户端与容灾三步走 - TiziNet.club",
+    seoTitle: "2027 个人跨境网络选型总框架：预算、客户端与容灾三步走 - TiziNet.club",
     metaDescription:
       "总结从零配置个人稳定跨境网络环境的完整闭环：明确用量与预算、准备开源客户端、首月验证主力并建立低成本备用。",
-    h1: "2026 个人 VPN 机场选型总框架：三步搭建高可用上网环境",
+    h1: "2027 个人 VPN 机场选型总框架：三步搭建高可用上网环境",
     directAnswer:
       "一套省心、不踩坑、性价比高的个人跨境上网方案遵循固定三步：① 装好正版/开源客户端（Clash Verge Rev / Shadowrocket / sing-box）；② 按实际预算和流量选一家月付主力（¥8–¥30 区间按需选择 IEPL/IPLC 专线或高流量方案）；③ 配一个低成本不限时备用（如飞V ¥29/200GB），做到平时流畅、紧急不断联。",
     sections: [
@@ -547,9 +547,9 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedTopicSlugs: ["beginner", "budget", "premium", "stable"],
     relatedGuideSlugs: ["windows", "ios", "android", "macos"],
     relatedGlossarySlugs: ["iepl-iplc", "traffic-multiplier", "tun-mode-and-system-proxy"],
-    sources: ["TiziNet.club 2026 全站选型体系总结"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    sources: ["TiziNet.club 2027 全站选型体系总结"],
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ipv6-leak-and-how-to-check",
@@ -573,8 +573,8 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules", "windows"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Clash Verge Rev 实时连接追踪功能说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "airport-bandwidth-sharing-etiquette",
@@ -598,7 +598,7 @@ export const BLOG_BATCH_3: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["海外数据中心 DMCA 合规与机场通用服务条款（ToS）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];

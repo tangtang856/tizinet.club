@@ -23,8 +23,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["商业订阅平台优惠券通用规则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "airport-shutdown-warning-signs",
@@ -48,8 +48,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["sub-failed-troubleshooting"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["TiziNet.club 用户风险控制指引"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "backup-client-configs-guide",
@@ -73,8 +73,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "macos"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["主流客户端配置导入导出机制说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "chatgpt-access-denied-troubleshooting",
@@ -98,8 +98,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["OpenAI 地区访问限制说明及 Cloudflare 风控常识"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "claude-account-network-risk-control",
@@ -123,8 +123,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup", "ios-shadowrocket-rules"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["Anthropic 服务支持地区说明及风控经验总结"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "cursor-copilot-tun-vs-system-proxy",
@@ -148,8 +148,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["windows-clash-tun", "windows-terminal-proxy"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["VS Code / Cursor 官方网络代理设置说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "gemini-ai-studio-region-tips",
@@ -173,8 +173,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["Google Gemini 支持国家与地区列表"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "midjourney-discord-image-loading",
@@ -198,8 +198,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["windows-clash-tun", "subscription-and-rules"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Discord CDN 域名结构说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "perplexity-academic-search-nodes",
@@ -223,8 +223,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["browser-switchyomega"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["Perplexity 搜索请求特征观察"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "dev-terminal-git-npm-pip-docker",
@@ -248,8 +248,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["windows-terminal-proxy", "macos-homebrew-git-proxy"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Docker 官方 HTTP/HTTPS Proxy 配置文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "xcode-android-studio-gradle-proxy",
@@ -273,8 +273,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["macos-homebrew-git-proxy", "windows-terminal-proxy"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Android Gradle Build Environment 官方文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "openai-api-fixed-region-best-practice",
@@ -298,8 +298,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup", "windows-terminal-proxy"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["OpenAI API 错误码与地区限制文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ssh-over-proxy-stability-tips",
@@ -323,8 +323,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["windows-clash-tun", "macos"],
     relatedGlossarySlugs: ["iepl-iplc", "tun-mode-and-system-proxy"],
     sources: ["OpenSSH 客户端 ProxyCommand 与心跳参数文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "cross-border-ecommerce-network-needs",
@@ -348,8 +348,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["lan-sharing-proxy"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["跨境电商多区网络运营通用常识"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "social-media-account-ip-consistency",
@@ -373,8 +373,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-rules"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["主流海外社交平台账号安全保护机制说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "video-conferencing-zoom-teams-nodes",
@@ -398,8 +398,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["windows-clash-tun"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["Zoom / Google Meet 官方网络带宽与抖动要求文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "academic-research-google-scholar-plan",
@@ -423,8 +423,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["browser-switchyomega"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["高校学术检索代理分流实用建议"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "why-global-mode-slows-domestic-work-apps",
@@ -448,8 +448,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules", "android-per-app-proxy"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["代理分流规则架构说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "netflix-original-vs-full-library",
@@ -473,8 +473,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["android-tv-box"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["Netflix 版权区域与代理检测公开机制"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "disney-hbo-youtube-premium-regions",
@@ -498,8 +498,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["ios", "android-tv-box"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["主流流媒体支持区域公开说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "4k-hdr-streaming-traffic-calculator",
@@ -523,8 +523,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["android-tv-box"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["主流流媒体官方带宽消耗对照说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "tiktok-no-network-troubleshooting",
@@ -548,8 +548,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-rules", "android-per-app-proxy"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["TikTok 区域运营范围公开信息"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "bilibili-hk-tw-bahamut-nodes",
@@ -573,8 +573,8 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["14 品牌地区覆盖与常见流媒体分流规则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "spotify-apple-music-proxy-rules",
@@ -598,7 +598,7 @@ export const BLOG_BATCH_2: BlogArticle[] = [
     relatedGuideSlugs: ["android-per-app-proxy"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["Spotify 14 天海外漫游政策公开说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];

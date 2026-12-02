@@ -41,7 +41,7 @@ function renderSidebar(
         ${extraLinks
           .map((l) => `<li><a href="${escHtml(relPath(fromFile, l.target))}">${escHtml(l.label)}</a></li>`)
           .join("")}
-        <li><a href="${escHtml(relPath(fromFile, "ranking/overall/index.html"))}">2026 综合排行榜</a></li>
+        <li><a href="${escHtml(relPath(fromFile, "ranking/overall/index.html"))}">2027 综合排行榜</a></li>
         <li><a href="${escHtml(relPath(fromFile, "ranking/value/index.html"))}">性价比排行榜（每 GB 折算）</a></li>
         <li><a href="${escHtml(relPath(fromFile, "compare/index.html"))}">机场横向对比工具</a></li>
       </ul>
@@ -53,7 +53,7 @@ export function buildReviewPages(): PageMeta[] {
   const hubFrom = "review/index.html";
   const hub: PageMeta = {
     fileRelPath: hubFrom,
-    title: "2026 独立机场评测列表：14 家主流品牌 17 项标准资料核查 - TiziNet.club",
+    title: "2027 独立机场评测列表：14 家主流品牌 17 项标准资料核查 - TiziNet.club",
     description:
       "汇总微风网络 Breezenet、暮光网络、飞猫云、无忧、灵猫、闪跃 FlashLeap、隐形人、飞V等 14 家机场独立评测，严格区分公开资料与未实测项。",
     activeNav: "review",

@@ -23,8 +23,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["TiziNet.club 风险控制方法论"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "how-to-read-airport-node-names",
@@ -48,8 +48,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-sub-update"],
     relatedGlossarySlugs: ["iepl-iplc", "traffic-multiplier"],
     sources: ["主流商业机场节点命名约定整理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "clash-url-test-vs-load-balance",
@@ -73,8 +73,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup", "subscription-and-rules"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Mihomo Proxy Groups 官方配置说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "sing-box-vs-mihomo-core-comparison",
@@ -98,8 +98,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "android", "linux-cli-singbox"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["SagerNet sing-box 与 MetaCubeX Mihomo 开源文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "how-to-check-airport-support-quality",
@@ -123,8 +123,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["sub-failed-troubleshooting"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["TiziNet.club 服务透明度评估维度"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "breezenet-vs-feimaoyun-entry-compare",
@@ -148,8 +148,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["微风网络、飞猫云公开套餐数据库对照"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "yinxingren-vs-wavenet-multi-device",
@@ -173,8 +173,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup", "macos"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["隐形人、浪网 WaveNet 公开套餐参数对比"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "flashleap-vs-lingmao-iplc-compare",
@@ -198,8 +198,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["ios", "windows"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["闪跃 FlashLeap、灵猫公开参数整理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "feiv-vs-firefly-low-budget-compare",
@@ -223,8 +223,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["android", "windows-v2rayn"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["飞V、萤火虫公开参数对照"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "kuajiecloud-vs-muguang-20yuan-compare",
@@ -248,8 +248,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["macos", "ios"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["跨界、暮光网络公开参数整理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "wuyou-vs-lingdongcloud-19-20-compare",
@@ -273,8 +273,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["无忧、灵动云公开参数整理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "remote-work-slack-notion-figma-nodes",
@@ -298,8 +298,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["macos", "windows-clash-tun"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["远程协作长连接网络优化经验"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "crypto-web3-security-with-proxy",
@@ -323,8 +323,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "ios-apple-id-safety"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["Web 安全与客户端供应链防护通则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "how-to-test-local-isp-compatibility",
@@ -348,8 +348,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["node-timeout-diagnosis"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["TiziNet.club 选型实践方法"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "what-happens-when-traffic-runs-out",
@@ -373,8 +373,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "ios-shadowrocket-sub-update"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["常见预付费代理面板流量截断逻辑"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "how-to-reduce-background-proxy-traffic",
@@ -398,8 +398,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["steam-epic-download-routing", "subscription-and-rules"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["Clash Verge Rev 流量排查实践"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "airport-entry-speed-vs-landing-unlock",
@@ -423,8 +423,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["现代多跳代理链路架构科普"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "how-to-pick-nearest-node-region",
@@ -448,8 +448,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-rules"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["亚太出海路由物理距离与平台地区限制整理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "why-some-airports-limit-3-devices",
@@ -473,8 +473,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["ios-ipad-multitask"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["商业代理带宽资源分配与防滥用逻辑"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "clash-tun-stack-system-vs-gvisor",
@@ -498,8 +498,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows-clash-tun", "linux-desktop-clash"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Mihomo TUN Stack 官方文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "how-to-verify-airport-official-updates",
@@ -523,8 +523,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["sub-failed-troubleshooting"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["TiziNet.club 用户防失联操作清单"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "macos-vs-windows-proxy-experience",
@@ -548,8 +548,8 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "macos", "windows-autostart-uwp"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Windows / macOS 桌面代理架构对比"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "how-tizinet-evaluates-airports-transparently",
@@ -573,7 +573,7 @@ export const BLOG_BATCH_4: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["traffic-multiplier", "iepl-iplc"],
     sources: ["TiziNet.club 编辑政策与评分体系公开文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];

@@ -46,8 +46,8 @@ export function getBrandTdk(a: Airport): BrandTdk {
 
   const couponText = a.couponCode ? `（优惠码 ${a.couponCode}）` : "";
 
-  const profileTitle = `${shortName}如何？2026 ${a.name} 套餐价格、流量与节点测速参数 - TiziNet.club`;
-  const profileDesc = `${shortName}怎么样？2026 ${a.name} 最新参数：${startLabel}，含 ${plansSummary}${couponText}；${a.lineSummary}、${a.protocols.join("/")} 协议，${speedSummary}。`;
+  const profileTitle = `${shortName}如何？2027 ${a.name} 套餐价格、流量与节点测速参数 - TiziNet.club`;
+  const profileDesc = `${shortName}怎么样？2027 ${a.name} 最新参数：${startLabel}，含 ${plansSummary}${couponText}；${a.lineSummary}、${a.protocols.join("/")} 协议，${speedSummary}。`;
   const profileKeywords = [
     `${shortName}如何`,
     `${shortName}怎么样`,

@@ -148,7 +148,7 @@ export function renderLayout(meta: PageMeta): string {
 
   <div class="top-strip">
     <div class="container top-strip-inner">
-      <span>2026 中文机场与 VPN 节点透明资料库 · 14 家品牌参数 · 100 篇选型文章 · 30 篇实操教程</span>
+      <span>2027 中文机场与 VPN 节点透明资料库 · 14 家品牌参数 · 100 篇选型文章 · 30 篇实操教程</span>
       <span>快速入口：<a href="${escHtml(relPath(fileRelPath, "ranking/value/index.html"))}">每 GB 性价比榜</a> · <a href="${escHtml(relPath(fileRelPath, "compare/index.html"))}">2–4 家同屏对比</a></span>
     </div>
   </div>
@@ -229,7 +229,7 @@ export function renderLayout(meta: PageMeta): string {
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 ${SITE_NAME}（${SITE_DOMAIN}）</span>
+        <span>© 2027 ${SITE_NAME}（${SITE_DOMAIN}）</span>
         <span>最近构建核验日期：${BUILD_DATE}</span>
       </div>
     </div>

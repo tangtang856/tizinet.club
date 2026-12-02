@@ -58,7 +58,7 @@ export const RECOMMEND_TOPICS: TopicCluster[] = [
     airportSlugs: ["breezenet", "feiv", "feimaoyun", "firefly", "wuyou", "muguang", "lingdongcloud"],
     relatedGuideSlugs: ["windows", "android"],
     relatedBlogSlugs: ["per-gb-cost-and-multiplier", "monthly-vs-annual-risk"],
-    updatedAt: "2026-12-02"
+    updatedAt: "2027-12-02"
   },
   {
     slug: "premium",
@@ -83,7 +83,7 @@ export const RECOMMEND_TOPICS: TopicCluster[] = [
     airportSlugs: ["yinxingren", "lingmao", "flashleap", "kuajiecloud", "wavenet"],
     relatedGuideSlugs: ["macos", "ios"],
     relatedBlogSlugs: ["iepl-vs-cn2-gia-vs-direct", "ai-and-streaming-ip-guide"],
-    updatedAt: "2026-12-02"
+    updatedAt: "2027-12-02"
   },
   {
     slug: "beginner",
@@ -108,7 +108,7 @@ export const RECOMMEND_TOPICS: TopicCluster[] = [
     airportSlugs: ["breezenet", "feimaoyun", "feiv", "lingdongcloud", "quanqiuyun", "muguang", "firefly", "wuyou"],
     relatedGuideSlugs: ["windows", "ios", "android"],
     relatedBlogSlugs: ["how-to-choose-vpn-airport", "monthly-vs-annual-risk"],
-    updatedAt: "2026-12-02"
+    updatedAt: "2027-12-02"
   },
   {
     slug: "stable",
@@ -133,7 +133,7 @@ export const RECOMMEND_TOPICS: TopicCluster[] = [
     airportSlugs: ["yinxingren", "breezenet", "flashleap", "lingmao", "kuajiecloud", "wavenet", "wuyou", "muguang", "laddercloud"],
     relatedGuideSlugs: ["subscription-and-rules", "macos"],
     relatedBlogSlugs: ["iepl-vs-cn2-gia-vs-direct", "monthly-vs-annual-risk"],
-    updatedAt: "2026-12-02"
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ai",
@@ -158,7 +158,7 @@ export const RECOMMEND_TOPICS: TopicCluster[] = [
     airportSlugs: ["yinxingren", "breezenet", "wavenet"],
     relatedGuideSlugs: ["subscription-and-rules", "windows"],
     relatedBlogSlugs: ["ai-and-streaming-ip-guide", "how-to-choose-vpn-airport"],
-    updatedAt: "2026-12-02"
+    updatedAt: "2027-12-02"
   },
   {
     slug: "streaming",
@@ -183,7 +183,7 @@ export const RECOMMEND_TOPICS: TopicCluster[] = [
     airportSlugs: ["breezenet", "yinxingren", "flashleap", "lingmao", "kuajiecloud", "laddercloud", "wavenet", "feimaoyun", "muguang", "lingdongcloud", "quanqiuyun"],
     relatedGuideSlugs: ["ios", "macos"],
     relatedBlogSlugs: ["ai-and-streaming-ip-guide", "per-gb-cost-and-multiplier"],
-    updatedAt: "2026-12-02"
+    updatedAt: "2027-12-02"
   }
 ];
 
@@ -364,7 +364,7 @@ export const REVIEWS: ReviewDetail[] = AIRPORTS.map((a) => {
       }
     ],
     compareWithSlugs: custom.compareWith,
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   };
 });

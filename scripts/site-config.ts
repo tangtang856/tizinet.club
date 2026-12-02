@@ -4,7 +4,7 @@ export const SITE_DOMAIN = "https://tizinet.club";
 export const SITE_NAME = "TiziNet.club";
 export const SITE_TAGLINE = "中文机场与 VPN 节点透明资料库";
 export const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "e7b4c9a2d1f04839a5c6b2e8d4f1093a";
-export const BUILD_DATE = "2026-12-02";
+export const BUILD_DATE = "2027-12-02";
 
 export function relPath(fromHtmlFile: string, targetFile: string): string {
   const fromDir = path.posix.dirname(fromHtmlFile);

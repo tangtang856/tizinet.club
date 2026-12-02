@@ -23,8 +23,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["电信国际以太网专线与传统电路定义对比"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "port-bandwidth-300m-vs-1000m",
@@ -48,8 +48,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["android-tv-box"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["YouTube 官方推荐视频编码码率标准"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "why-1000mbps-not-equal-home-speed",
@@ -73,8 +73,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["node-timeout-diagnosis"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["TCP 带宽延迟积（BDP）基础网络原理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "dual-isp-native-ip-explained",
@@ -98,8 +98,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["IPinfo ASN 类型（ISP vs Hosting）分类标准"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ping-jitter-loss-which-matters",
@@ -123,8 +123,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-sub-update"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["TCP 重传机制与网络 QoS 指标基础"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "low-ping-still-slow-web",
@@ -148,8 +148,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["dns-fakeip-vs-redir", "node-timeout-diagnosis"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Happy Eyeballs (RFC 8305) 与代理 DNS 解析原理"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ipv4-ipv6-dual-stack-proxy",
@@ -173,8 +173,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["dns-fakeip-vs-redir"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["Mihomo ipv6 配置项官方说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "full-cone-nat-udp-gaming",
@@ -198,8 +198,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["lan-sharing-proxy"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["RFC 3489 NAT 类型分类与联机网络常识"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "utls-fingerprint-and-reality",
@@ -223,8 +223,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "android"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["Xray-core Reality 与 uTLS 开源说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "telecom-unicom-mobile-differences",
@@ -248,8 +248,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["node-timeout-diagnosis"],
     relatedGlossarySlugs: ["cn2-gia", "iepl-iplc"],
     sources: ["中国互联网运营商骨干网互联基础常识"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "evening-peak-qos-reasons",
@@ -273,8 +273,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-sub-update"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["跨境网络高峰拥塞特征科普"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "asia-datacenter-locations-guide",
@@ -298,8 +298,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["ai-client-routing-setup"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["亚太主要互联网交换中心（IX）公开资料"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "annual-discount-pricing-breakdown",
@@ -323,8 +323,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["TiziNet.club 成本折算模型"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "pay-as-you-go-who-needs-it",
@@ -348,8 +348,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["飞V公开套餐及流量估算模型"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "monthly-traffic-100gb-350gb-estimate",
@@ -373,8 +373,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["steam-epic-download-routing"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["主流视频平台码率测算平均值"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "device-limit-ip-vs-device",
@@ -398,8 +398,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["ios-ipad-multitask"],
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     sources: ["常见机场后端面板（Xboard/V2Board）在线 IP 审计机制"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "never-share-subscription-link",
@@ -423,8 +423,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["代理订阅链接认证安全通则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "first-7-days-verification-method",
@@ -448,8 +448,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["ios-shadowrocket-sub-update"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["TiziNet.club 用户实操评估方法论"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "traffic-reset-date-explained",
@@ -473,8 +473,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["主流代理面板计费周期通用规则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "anti-phishing-domain-verification",
@@ -498,8 +498,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["sub-failed-troubleshooting"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["互联网防钓鱼基本安全规范"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "risks-of-free-or-cracked-vpn",
@@ -523,8 +523,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["windows", "ios-apple-id-safety"],
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     sources: ["网络安全行业恶意免费 VPN 常见风险科普"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "5-questions-before-buying-airport",
@@ -548,8 +548,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["windows"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["TiziNet.club 选型标准核对单"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "why-not-rely-on-single-small-airport",
@@ -573,8 +573,8 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["macos-stash-surge"],
     relatedGlossarySlugs: ["iepl-iplc"],
     sources: ["高可用网络冗余基础原则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "backup-airport-cost-comparison",
@@ -598,7 +598,7 @@ export const BLOG_BATCH_1: BlogArticle[] = [
     relatedGuideSlugs: ["subscription-and-rules"],
     relatedGlossarySlugs: ["traffic-multiplier"],
     sources: ["TiziNet.club 成本对比模型"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];

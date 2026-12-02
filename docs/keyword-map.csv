@@ -1,10 +1,10 @@
 Keyword,Intent,Target URL,Page Type,Priority,Title,H1
-机场推荐,Commercial Investigation,https://tizinet.club/,Home,P0,TiziNet.club - 2026 中文机场推荐、VPN 节点资料库与性价比机场对比指南,2026 机场推荐与 VPN 节点选型指南：透明参数与多维度对比
+机场推荐,Commercial Investigation,https://tizinet.club/,Home,P0,TiziNet.club - 2027 中文机场推荐、VPN 节点资料库与性价比机场对比指南,2027 机场推荐与 VPN 节点选型指南：透明参数与多维度对比
 机场节点,Informational / Commercial,https://tizinet.club/recommend/,Hub,P0,按场景选择机场推荐与 VPN 节点方案 - TiziNet.club,按使用场景选择机场推荐与节点方案
-性价比机场,Commercial Investigation,https://tizinet.club/ranking/value/,Ranking,P0,2026 性价比机场排行榜：每 GB 成本与倍率折算方法 - TiziNet.club,2026 性价比机场排行榜（按可核验每 GB 成本排序）
+性价比机场,Commercial Investigation,https://tizinet.club/ranking/value/,Ranking,P0,2027 性价比机场排行榜：每 GB 成本与倍率折算方法 - TiziNet.club,2027 性价比机场排行榜（按可核验每 GB 成本排序）
 梯子推荐,Commercial Investigation,https://tizinet.club/recommend/beginner/,Recommend,P0,新手梯子推荐与入门机场选择指南（月付试错与客户端准备） - TiziNet.club,新手入门梯子推荐：低试错成本与基础配置思路
 vpn,Informational / Navigational,https://tizinet.club/blog/how-to-choose-vpn-airport/,Blog,P0,如何挑选靠谱的 VPN 与机场节点：6 项公开指标核查清单 - TiziNet.club,如何挑选靠谱的 VPN 与机场节点：6 项公开指标核查清单
-vpn机场,Commercial Investigation,https://tizinet.club/ranking/overall/,Ranking,P0,2026 VPN 机场综合排行榜：公开参数与架构透明度对比 - TiziNet.club,2026 VPN 机场综合排行榜（公开资料维度评价）
+vpn机场,Commercial Investigation,https://tizinet.club/ranking/overall/,Ranking,P0,2027 VPN 机场综合排行榜：公开参数与架构透明度对比 - TiziNet.club,2027 VPN 机场综合排行榜（公开资料维度评价）
 vpn节点,Informational / Commercial,https://tizinet.club/recommend/stable/,Recommend,P0,稳定优先 VPN 节点推荐：专线架构、多协议冗余与容灾思路 - TiziNet.club,稳定优先机场与 VPN 节点推荐
 vpn推荐,Commercial Investigation,https://tizinet.club/compare/,Tool,P0,VPN 推荐与机场横向对比工具：价格、流量、协议与支持维度一览 - TiziNet.club,机场与 VPN 节点横向对比工具
 低预算机场推荐,Commercial Investigation,https://tizinet.club/recommend/budget/,Recommend,P1,低预算机场推荐与月付高性价比方案参考 - TiziNet.club,低预算与按量计费机场推荐

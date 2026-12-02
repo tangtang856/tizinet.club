@@ -42,8 +42,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2", "tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["beginner", "budget"],
     sources: ["v2rayN GitHub 官方开源项目文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "windows-clash-tun",
@@ -86,8 +86,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "stable"],
     sources: ["Clash Verge Rev 服务模式与 TUN 配置文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "windows-terminal-proxy",
@@ -122,8 +122,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "premium"],
     sources: ["Git 官方配置文档与 Windows 环境变量规范"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "windows-wsl2-proxy",
@@ -159,8 +159,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "stable"],
     sources: ["Microsoft Learn WSL 网络配置官方说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "windows-autostart-uwp",
@@ -194,8 +194,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["beginner"],
     sources: ["Windows AppContainer 网络隔离机制文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "macos-stash-surge",
@@ -229,8 +229,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["premium", "stable"],
     sources: ["Mihomo 通用配置规范文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "macos-homebrew-git-proxy",
@@ -264,8 +264,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "premium"],
     sources: ["Homebrew 与 Zsh 环境变量配置说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "linux-desktop-clash",
@@ -300,8 +300,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "stable"],
     sources: ["Clash Verge Rev Linux 发行版文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "linux-cli-singbox",
@@ -337,8 +337,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["premium", "ai"],
     sources: ["sing-box 官方 Linux 安装文档（https://sing-box.sagernet.org/）"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ios-apple-id-safety",
@@ -374,8 +374,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["beginner"],
     sources: ["Apple 官方账户安全与 App Store 使用说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ios-shadowrocket-rules",
@@ -408,8 +408,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["traffic-multiplier"],
     relatedTopicSlugs: ["ai", "streaming"],
     sources: ["Shadowrocket 规则配置格式参考"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ios-shadowrocket-sub-update",
@@ -442,8 +442,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["beginner", "stable"],
     sources: ["Shadowrocket 客户端设置说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ios-ipad-multitask",
@@ -476,8 +476,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["traffic-multiplier"],
     relatedTopicSlugs: ["premium", "beginner"],
     sources: ["Apple App Store 跨设备下载政策"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "android-clash-meta",
@@ -510,8 +510,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["beginner", "streaming"],
     sources: ["MetaCubeX ClashMetaForAndroid 开源项目文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "android-per-app-proxy",
@@ -545,8 +545,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["beginner", "budget"],
     sources: ["Android VpnService Builder API 公开技术说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "android-keep-alive",
@@ -579,8 +579,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["stable", "beginner"],
     sources: ["Android 电池优化白名单通用设置指南"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "android-tv-box",
@@ -614,8 +614,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["traffic-multiplier"],
     relatedTopicSlugs: ["streaming", "premium"],
     sources: ["Android TV 网络扩展通用实践说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "router-openwrt-passwall",
@@ -649,8 +649,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy", "shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["stable", "streaming"],
     sources: ["OpenWrt 网络架构与旁路由配置通则"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "lan-sharing-proxy",
@@ -684,8 +684,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["streaming", "beginner"],
     sources: ["局域网 HTTP 代理共享标准配置说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "steam-epic-download-routing",
@@ -719,8 +719,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["traffic-multiplier"],
     relatedTopicSlugs: ["budget", "stable"],
     sources: ["Mihomo 游戏下载 CDN 分流规则实践"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "dns-fakeip-vs-redir",
@@ -753,8 +753,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "stable"],
     sources: ["Mihomo Wiki DNS 与 Fake-IP 官方文档"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "sub-failed-troubleshooting",
@@ -787,8 +787,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["beginner"],
     sources: ["主流客户端订阅错误常见排查手册"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "node-timeout-diagnosis",
@@ -823,8 +823,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["shadowsocks-trojan-hysteria2"],
     relatedTopicSlugs: ["beginner", "stable"],
     sources: ["跨境代理常见连通性故障诊断流程"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "browser-switchyomega",
@@ -857,8 +857,8 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "beginner"],
     sources: ["Chromium Proxy API 与 ZeroOmega 配置说明"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   },
   {
     slug: "ai-client-routing-setup",
@@ -891,7 +891,7 @@ export const EXTRA_GUIDES: GuideItem[] = [
     relatedGlossarySlugs: ["tun-mode-and-system-proxy"],
     relatedTopicSlugs: ["ai", "premium"],
     sources: ["AI 服务地区策略与 Mihomo 策略组使用规范"],
-    publishedAt: "2026-12-02",
-    updatedAt: "2026-12-02"
+    publishedAt: "2027-12-02",
+    updatedAt: "2027-12-02"
   }
 ];
