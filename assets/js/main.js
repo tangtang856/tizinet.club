@@ -38,7 +38,7 @@
       : index.slice(0, 8);
 
     if (matches.length === 0) {
-      searchResults.innerHTML = '<div style="padding:1rem;color:#64748b;">未找到匹配内容，请尝试其他关键词（如：性价比、IEPL、小火箭、Just My Socks）。</div>';
+      searchResults.innerHTML = '<div style="padding:1rem;color:#64748b;">未找到匹配内容，请尝试其他关键词（如：性价比、IEPL、小火箭、微风网络、隐形人）。</div>';
       return;
     }
 

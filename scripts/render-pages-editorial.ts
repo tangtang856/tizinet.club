@@ -50,9 +50,9 @@ export function buildReviewPages(): PageMeta[] {
   const hubFrom = "review/index.html";
   const hub: PageMeta = {
     fileRelPath: hubFrom,
-    title: "2026 独立机场评测列表：17 项标准资料核查 - TiziNet.club",
+    title: "2026 独立机场评测列表：14 家主流品牌 17 项标准资料核查 - TiziNet.club",
     description:
-      "汇总 Just My Socks、魔戒、WgetCloud、FlowerCloud 与 TAG 机场独立评测，严格区分官方公开资料与未实测项。",
+      "汇总微风网络 Breezenet、暮光网络、飞猫云、无忧、灵猫、闪跃 FlashLeap、隐形人、飞V等 14 家机场独立评测，严格区分公开资料与未实测项。",
     activeNav: "review",
     breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "机场评测" }],
     schemas: [
@@ -144,9 +144,13 @@ export function buildReviewPages(): PageMeta[] {
           </section>
 
           <section id="intro">
-            <h2>一、机场基本介绍</h2>
+            <h2>一、机场基本介绍与官方直达</h2>
             ${r.overviewParagraphs.map((p) => `<p>${escHtml(p)}</p>`).join("")}
-            <p>快速查阅原始结构化卡片：<a href="${escHtml(relPath(from, `airport/${ap.slug}/index.html`))}">${escHtml(ap.name)} 品牌资料页</a>。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-top:0.85rem;">
+              <a class="btn btn-primary btn-sm" href="${escHtml(ap.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往 ${escHtml(ap.name)} 官网</a>
+              <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `airport/${ap.slug}/index.html`))}">查看品牌资料卡片</a>
+              ${ap.couponCode ? `<span class="badge badge-green">公开优惠码：${escHtml(ap.couponCode)}</span>` : ""}
+            </div>
           </section>
 
           <section id="plans">
@@ -765,7 +769,7 @@ export function buildTrustAndSystemPages(): PageMeta[] {
         <h2>二、推荐标准与排行依据</h2>
         <p>综合排行榜满分为 100 分，全部基于公开可核验项：线路架构与容灾（30 分）、资料透明度（25 分）、月付/按量灵活度（25 分）及客户端兼容性（20 分）。性价比榜严格执行「周期总价 ÷（标称流量 ÷ 主流倍率）」，并将月付、年付、不限时按量三类计费方式彻底分开展示。</p>
         <h2>三、商业合作与推广披露</h2>
-        <p>截至当前版本（${BUILD_DATE}），本站数据库中的所有品牌条目均未包含付费买榜位，机场数据模型中预留的推广链接字段目前为空。若未来页面包含任何联盟推荐链接（Affiliate Links），将在对应按钮旁显著标注披露声明，且不影响排行榜客观公式计算。</p>
+        <p>本站部分品牌卡片、资料页及评测页中的「前往官网」按钮包含联盟推广链接（Affiliate Links，已按规范标记 <code>rel="nofollow sponsored noopener noreferrer"</code>）。若用户通过这些链接完成注册或订阅，本站可能会获得少量佣金以维持站点的长期资料更新与维护，但这不会额外增加您的购买成本，也不会改变综合榜与每 GB 性价比榜的客观计算公式。</p>
       </div></section>
     `
   };

@@ -139,11 +139,18 @@
         }
       },
       {
-        label: "资料与评测详情",
+        label: "优惠码",
+        fn: function (a) { return a.couponCode ? "<code>" + esc(a.couponCode) + "</code>" : "暂无公开优惠码"; }
+      },
+      {
+        label: "资料、评测与直达入口",
         fn: function (a) {
-          var links = '<a class="btn btn-outline btn-sm" href="' + rootPrefix + "airport/" + esc(a.slug) + '/index.html">品牌资料页</a>';
+          var links = '<a class="btn btn-outline btn-sm" href="' + rootPrefix + "airport/" + esc(a.slug) + '/index.html">品牌资料</a>';
           if (a.hasReview) {
-            links += ' <a class="btn btn-primary btn-sm" href="' + rootPrefix + "review/" + esc(a.slug) + '/index.html">独立评测</a>';
+            links += ' <a class="btn btn-outline btn-sm" href="' + rootPrefix + "review/" + esc(a.slug) + '/index.html">独立评测</a>';
+          }
+          if (a.affiliateUrl) {
+            links += ' <a class="btn btn-primary btn-sm" href="' + esc(a.affiliateUrl) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">直达官网</a>';
           }
           return links;
         }

@@ -25,7 +25,7 @@
 操作步骤：
 1. 在 Bing Webmaster Tools 左侧菜单进入 **Sitemaps**。
 2. 点击 **Submit sitemap**，填入 `https://tizinet.club/sitemap-index.xml`。
-3. 检查状态是否变为 `Success`，并核对发现的 URL 数量（当前构建为 49 个可索引页面，已排除 `404.html`）。
+3. 检查状态是否变为 `Success`，并核对发现的 URL 数量（当前构建为 66 个可索引页面，已排除 `404.html`）。
 
 ---
 
@@ -48,7 +48,7 @@
    npm run indexnow
 
    # 单独提交某一更新文章
-   npm run indexnow -- --url https://tizinet.club/review/just-my-socks/
+   npm run indexnow -- --url https://tizinet.club/review/breezenet/
    ```
 3. **注意事项**：IndexNow 接口返回 HTTP 200 或 202 仅表示已成功通知接收端，**不代表 Bing 已经收录该页面**。提交日志记录在 `docs/indexnow-log.jsonl`。
 

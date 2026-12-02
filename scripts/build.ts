@@ -83,6 +83,8 @@ function buildSiteDataJs(pages: PageMeta[]): string {
       streamingSupport: a.streamingSupport || ["尚未核实"],
       advantages: a.advantages,
       disadvantages: a.disadvantages,
+      affiliateUrl: a.affiliateUrl,
+      couponCode: a.couponCode || "",
       hasReview: a.hasReview
     };
   });

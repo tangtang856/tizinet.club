@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root-prefix="../../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浪网 WaveNet 评测：套餐价格、流量配额与线路架构整理 - TiziNet.club</title>
+  <meta name="description" content="基于公开参考资料整理的 浪网 WaveNet 深度评测：¥30/月起（基础流量 150GB），分析 自研客户端优化线路、协议支持、优缺点与适用人群。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tizinet.club/review/wavenet/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TiziNet.club">
+  <meta property="og:title" content="浪网 WaveNet 评测：套餐价格、流量配额与线路架构整理 - TiziNet.club">
+  <meta property="og:description" content="基于公开参考资料整理的 浪网 WaveNet 深度评测：¥30/月起（基础流量 150GB），分析 自研客户端优化线路、协议支持、优缺点与适用人群。">
+  <meta property="og:url" content="https://tizinet.club/review/wavenet/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="浪网 WaveNet 评测：套餐价格、流量配额与线路架构整理 - TiziNet.club">
+  <meta name="twitter:description" content="基于公开参考资料整理的 浪网 WaveNet 深度评测：¥30/月起（基础流量 150GB），分析 自研客户端优化线路、协议支持、优缺点与适用人群。">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-02">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"浪网 WaveNet 深度评测：套餐参数、线路结构与适用人群","description":"基于公开参考资料整理的 浪网 WaveNet 深度评测：¥30/月起（基础流量 150GB），分析 自研客户端优化线路、协议支持、优缺点与适用人群。","datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Organization","name":"TiziNet.club"},"publisher":{"@type":"Organization","name":"TiziNet.club"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tizinet.club/"},{"@type":"ListItem","position":2,"name":"机场评测","item":"https://tizinet.club/review/"},{"@type":"ListItem","position":3,"name":"浪网 WaveNet 评测","item":"https://tizinet.club/review/wavenet/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>TiziNet.club</span>
+        <span class="logo-tag">透明资讯</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a>
+        <a href="../../recommend/index.html">机场推荐</a>
+        <a href="../../ranking/overall/index.html">机场排行</a>
+        <a href="../index.html" class="is-active">机场评测</a>
+        <a href="../../compare/index.html">机场对比</a>
+        <a href="../../guides/index.html">使用教程</a>
+        <a href="../../blog/index.html">博客文章</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="search-open-btn" class="btn-search" type="button" aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button id="mobile-menu-toggle" class="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-drawer">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a>
+      <a href="../../recommend/index.html">机场推荐</a>
+      <a href="../../ranking/overall/index.html">机场排行</a>
+      <a href="../index.html">机场评测</a>
+      <a href="../../compare/index.html">机场对比</a>
+      <a href="../../guides/index.html">使用教程</a>
+      <a href="../../blog/index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb container" aria-label="面包屑导航"><a href="../../index.html">首页</a> <span aria-hidden="true">/</span> <a href="../index.html">机场评测</a> <span aria-hidden="true">/</span> <span aria-current="page">浪网 WaveNet 评测</span></nav>
+    
+      <header class="page-header">
+        <div class="container">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <span class="badge badge-blue">独立评测</span>
+            <span class="badge">发布：2026-12-02</span>
+            <span class="badge">最后核验：2026-12-02</span>
+          </div>
+          <h1>浪网 WaveNet 深度评测：套餐参数、线路结构与适用人群</h1>
+          <p class="section-subtitle">自研客户端优化线路 · ¥30/月起享 150GB 与 5–8 台设备并发</p>
+        </div>
+      </header>
+      <div class="container article-layout">
+        <article class="article-body">
+          <section id="conclusion">
+            <div class="callout callout-info">
+              <div class="callout-title">一句话结论</div>
+              <p style="margin:0;">提供自研客户端优化线路与 VLESS/Trojan 协议，¥30/月 150GB 起支持 5–8 台设备并覆盖德国等 7 个地区。</p>
+            </div>
+            <div class="callout callout-warn">
+              <div class="callout-title">信息来源与实测边界区分</div>
+              <ul class="bullet-list" style="margin:0;">
+                <li><strong>官方/公开资料：</strong>套餐名称、价格、计费周期、标称流量、公开协议与地区目录。</li>
+                <li><strong>编辑整理资料：</strong>每 GB 成本折算、计费陷阱提示与适用人群归类。</li>
+                <li><strong>实际测试结果：</strong>本站尚未在本地三网环境下进行连续测速，文中不包含任何虚构测速分数。</li>
+                <li><strong>尚未核实资料：</strong>自研客户端当前支持的操作系统版本列表。</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="intro">
+            <h2>一、机场基本介绍与官方直达</h2>
+            <p>浪网 WaveNet 主打自研客户端优化线路与 VLESS/Trojan 先进加密协议，入门 ¥30/月含 150GB 流量与 5 台设备并发，旗舰版 ¥58/月含 360GB 与 8 台设备支持，面向进阶与稳定优先人群。</p><p>浪网 WaveNet 既支持免折腾的自研客户端，也兼容第三方通用订阅工具，并给出较宽裕的 5–8 台设备并发额度。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;margin-top:0.85rem;">
+              <a class="btn btn-primary btn-sm" href="https://varnexa.wavenetaff.com/#/?code=8fwQQBdy" target="_blank" rel="nofollow sponsored noopener noreferrer">前往 浪网 WaveNet 官网</a>
+              <a class="btn btn-outline btn-sm" href="../../airport/wavenet/index.html">查看品牌资料卡片</a>
+              
+            </div>
+          </section>
+
+          <section id="plans">
+            <h2>二、套餐价格表（读取自统一数据库）</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>套餐名称</th><th>价格</th><th>计费周期</th><th>标称流量</th><th>折算可用流量</th><th>每 GB 成本</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>自研优化版</strong></td>
+                    <td>¥30</td>
+                    <td>monthly</td>
+                    <td>150GB</td>
+                    <td>150GB（1x）</td>
+                    <td>¥0.200/GB</td>
+                  </tr><tr>
+                    <td><strong>自研旗舰版</strong></td>
+                    <td>¥58</td>
+                    <td>monthly</td>
+                    <td>360GB</td>
+                    <td>360GB（1x）</td>
+                    <td>¥0.161/GB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="routes">
+            <h2>三、节点与线路资料</h2>
+            <p><strong>线路架构摘要：</strong>自研客户端优化线路 ｜ <strong>支持协议：</strong>VLESS / Trojan</p>
+            <p><strong>覆盖地区：</strong>香港、台湾、日本、新加坡、美国、英国、德国</p>
+            <ul class="bullet-list">
+              <li>线路类型：自研客户端优化线路；支持协议：VLESS、Trojan。</li><li>自研优化线路涵盖香港、台湾、日本、新加坡、美国、英国与德国，高阶旗舰档提供 1000 Mbps 端口与 360GB 流量。</li><li>套餐端口规格区间：自研优化版（600 Mbps）；自研旗舰版（1000 Mbps）。</li>
+            </ul>
+          </section>
+
+          <section id="clients">
+            <h2>四、客户端支持</h2>
+            <p><strong>兼容生态：</strong>WaveNet 自研客户端、Clash Verge Rev、Shadowrocket、sing-box、v2rayNG、Stash / Surge ｜ <strong>设备限制：</strong>5–8 台设备</p>
+            <ul class="bullet-list">
+              <li>兼容客户端生态：WaveNet 自研客户端、Clash Verge Rev、Shadowrocket、sing-box、v2rayNG、Stash / Surge。</li><li>同时在线设备并发上限：5–8 台设备。购买后可在用户面板复制对应订阅地址直接导入使用。</li>
+            </ul>
+          </section>
+
+          <section id="ai-streaming">
+            <h2>五、AI 与流媒体支持（公开说明）</h2>
+            <p><strong>AI 支持：</strong>ChatGPT Plus；Claude 3.5 Sonnet；Perplexity</p>
+            <p><strong>流媒体支持：</strong>Netflix 4K；Disney+；YouTube 4K</p>
+            <ul class="bullet-list">
+              <li>AI 工具公开支持清单：ChatGPT Plus、Claude 3.5 Sonnet、Perplexity。</li><li>流媒体公开支持清单：Netflix 4K、Disney+、YouTube 4K。（注：以上列表提取自公开参考目录，实际解锁状态随平台风控策略动态变化，本站尚未进行逐节点周期实测。）</li>
+            </ul>
+          </section>
+
+          <section id="pros-cons">
+            <h2>六、优点与缺点分析</h2>
+            <h3>优点分析</h3>
+            <ul class="bullet-list"><li>提供自研客户端优化体验并保留通用协议兼容性</li><li>5–8 台设备并发空间宽裕，覆盖德国等欧亚主流节点</li><li>支持 VLESS 与 Trojan 加密协议</li></ul>
+            <h3>缺点与短板</h3>
+            <ul class="bullet-list"><li>¥30/月起步价偏中高端，更适合重视稳定与省心操作的进阶用户</li></ul>
+          </section>
+
+          <section id="audience">
+            <h2>七、适合人群与购买前注意事项</h2>
+            <h3>适合人群</h3>
+            <ul class="bullet-list"><li>多设备办公人群</li><li>喜欢自研简化客户端或欧洲/美亚全面节点的用户</li></ul>
+            <h3>购买前注意事项</h3>
+            <ul class="bullet-list"><li>¥30/月起步价面向进阶办公或家庭多设备用户，极简轻度用户可根据实际并发数权衡是否需要。</li><li>首次购买建议优先选择月付周期验证本地宽带兼容性。</li><li>若用于长期办公或学习，建议另备一家不限时或低价备用机场以防单一线路临时维护。</li></ul>
+          </section>
+
+          <section id="faq">
+            <h2>八、常见问题 FAQ</h2>
+            <div class="faq-list">
+              <details class="faq-item"><summary>浪网 WaveNet 必须使用官方自研客户端吗？</summary><p>不一定。除了自研客户端外，它也支持 VLESS 与 Trojan 协议，可按习惯使用 Clash Verge Rev 或 Shadowrocket 等第三方软件。</p></details><details class="faq-item"><summary>浪网 WaveNet 支持哪些主流客户端？</summary><p>支持 WaveNet 自研客户端、Clash Verge Rev、Shadowrocket、sing-box、v2rayNG、Stash / Surge，兼容 Windows、macOS、iOS 与 Android 主流平台。</p></details>
+            </div>
+          </section>
+
+          <section id="compare-related">
+            <h2>九、相关机场横向比较</h2>
+            <p>可直接在横向比较工具中将 <strong>浪网 WaveNet</strong> 与其它品牌并排对照：</p>
+            <p>
+              <a class="btn btn-primary btn-sm" href="../../compare/index.html?brands=wavenet,yinxingren,kuajiecloud,laddercloud">一键对比 浪网 WaveNet 与候选品牌 →</a>
+            </p>
+          </section>
+
+          <section id="sources">
+            <h2>十、数据来源与最后核验日期</h2>
+            <ul class="bullet-list">
+              <li>https://jiediantuijian.shop/airport/wavenet/（2026-12-02 提取核对）</li>
+            </ul>
+            <p><strong>最后核验日期：</strong>2026-12-02（任何官网临时调价或入口变动，请以实时结算页面为准）</p>
+          </section>
+        </article>
+
+        <aside class="sidebar" aria-label="文章侧边栏">
+    <div class="sidebar-box">
+      <h3>文章目录</h3>
+      <ul class="toc-list">
+        <li><a href="#conclusion">一句话结论与资料属性</a></li><li><a href="#intro">机场基本介绍</a></li><li><a href="#plans">套餐价格表</a></li><li><a href="#routes">节点与线路资料</a></li><li><a href="#clients">客户端支持</a></li><li><a href="#ai-streaming">AI 与流媒体支持</a></li><li><a href="#pros-cons">优缺点分析</a></li><li><a href="#audience">适合人群与注意事项</a></li><li><a href="#faq">常见问题 FAQ</a></li><li><a href="#sources">数据来源与核验日期</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>相关推荐专题</h3>
+      <ul class="side-links">
+        <li><a href="../../recommend/premium/index.html">高端专线推荐</a></li><li><a href="../../recommend/stable/index.html">稳定优先推荐</a></li><li><a href="../../recommend/ai/index.html">AI 服务推荐</a></li><li><a href="../../recommend/streaming/index.html">流媒体推荐</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-box">
+      <h3>站内延伸与最新更新</h3>
+      <ul class="side-links">
+        <li><a href="../yinxingren/index.html">隐形人 评测</a></li><li><a href="../kuajiecloud/index.html">跨界 评测</a></li><li><a href="../laddercloud/index.html">梯子云 LadderCloud 评测</a></li>
+        <li><a href="../../ranking/overall/index.html">2026 综合排行榜</a></li>
+        <li><a href="../../ranking/value/index.html">性价比排行榜（每 GB 折算）</a></li>
+        <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+      </ul>
+    </div>
+  </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">TiziNet.club · 机场与 VPN 节点资讯门户</h2>
+          <p style="margin:0;font-size:0.88rem;line-height:1.65;">
+            专注整理中文机场节点、VPN 套餐参数、客户端配置教程与选型方法论。所有参数均区分「公开/官方资料」「编辑整理」与「尚未核实」，不发布虚构测速与虚假用户评价。
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">核心栏目</h3>
+          <ul class="footer-links">
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">资料与百科</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">独立机场评测</a></li>
+            <li><a href="../../blog/index.html">选型指南文章</a></li>
+            <li><a href="../../glossary/index.html">网络知识百科</a></li>
+            <li><a href="../../sitemap-index.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">站点规范与合规</h3>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策与评分依据</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 TiziNet.club（https://tizinet.club）</span>
+        <span>最近构建核验日期：2026-12-02</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-top">
+        <input id="site-search-input" type="search" placeholder="搜索机场、教程、协议或关键词（如：性价比、IEPL、小火箭）..." aria-label="搜索关键词">
+        <button id="search-close-btn" class="btn btn-outline btn-sm" type="button">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/site-data.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  
+</body>
+</html>

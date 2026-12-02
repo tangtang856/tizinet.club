@@ -38,25 +38,27 @@ function getRepresentativePlanText(a: Airport): string {
 }
 
 function renderAirportCard(fromFile: string, a: Airport): string {
-  const startStr =
-    a.startingPrice != null && a.currency
-      ? formatCurrency(a.startingPrice, a.currency)
-      : "尚未核实";
+  const startStr = a.startingPriceNote
+    ? a.startingPriceNote
+    : `${formatCurrency(a.startingPrice, a.currency)}/月起`;
   const detailTarget = a.hasReview
     ? `review/${a.slug}/index.html`
     : `airport/${a.slug}/index.html`;
 
   return `<article class="card card-hover">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;flex-wrap:wrap;">
       <h3 class="card-title"><a href="${escHtml(relPath(fromFile, `airport/${a.slug}/index.html`))}">${escHtml(a.name)}</a></h3>
-      ${statusBadgeHtml(a.testStatus)}
+      <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+        ${a.couponCode ? `<span class="badge badge-green">码: ${escHtml(a.couponCode)}</span>` : ""}
+        ${statusBadgeHtml(a.testStatus)}
+      </div>
     </div>
     <p style="margin:0;color:var(--text-secondary);font-size:0.93rem;">${escHtml(a.tagline)}</p>
     <dl class="kv-list">
       <div class="kv-item"><dt>起步价格</dt><dd>${escHtml(startStr)}</dd></div>
       <div class="kv-item"><dt>主力流量</dt><dd>${escHtml(a.plans[0] ? `${a.plans[0].trafficGb}GB` : "尚未核实")}</dd></div>
       <div class="kv-item"><dt>线路类型</dt><dd>${escHtml(a.lineSummary)}</dd></div>
-      <div class="kv-item"><dt>适合人群</dt><dd>${escHtml(a.suitableFor[0] || "待补充")}</dd></div>
+      <div class="kv-item"><dt>设备限制</dt><dd>${escHtml(a.deviceLimit)}</dd></div>
     </dl>
     <div>
       <strong style="font-size:0.86rem;color:var(--success-text);">主要优点：</strong>
@@ -71,8 +73,11 @@ function renderAirportCard(fromFile: string, a: Airport): string {
       </ul>
     </div>
     <div class="card-footer">
-      <a class="btn btn-outline btn-sm" href="${escHtml(relPath(fromFile, `airport/${a.slug}/index.html`))}">品牌资料</a>
-      <a class="btn btn-primary btn-sm" href="${escHtml(relPath(fromFile, detailTarget))}">${a.hasReview ? "查看深度评测" : "查看详情"}</a>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" href="${escHtml(relPath(fromFile, `airport/${a.slug}/index.html`))}">品牌资料</a>
+        <a class="btn btn-outline btn-sm" href="${escHtml(relPath(fromFile, detailTarget))}">${a.hasReview ? "深度评测" : "查看详情"}</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="${escHtml(a.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网</a>
     </div>
   </article>`;
 }
@@ -229,7 +234,7 @@ export function buildHomePage(): PageMeta {
         <div class="callout callout-info" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;margin:0;">
           <div style="max-width:720px;">
             <h2 style="margin:0 0 0.45rem;font-size:1.35rem;">机场横向比较工具（支持 2–4 家同屏对比）</h2>
-            <p style="margin:0;color:var(--text-secondary);">不确定 Just My Socks、魔戒、WgetCloud、FlowerCloud 与 TAG 怎么选？使用横向对比工具一键同屏对照起步价、每 GB 折算成本、节点地区、协议、设备限制与公开优缺点。</p>
+            <p style="margin:0;color:var(--text-secondary);">不确定微风网络 Breezenet、隐形人、飞猫云、无忧、灵猫、闪跃 FlashLeap 等 14 家机场怎么选？使用横向对比工具一键同屏对照起步价、每 GB 折算成本、节点地区、协议、设备限制、优惠码与直达官网。</p>
           </div>
           <a class="btn btn-primary" href="${escHtml(relPath(from, "compare/index.html"))}">打开横向对比工具 →</a>
         </div>
@@ -601,8 +606,8 @@ export function buildRankingPages(): PageMeta[] {
           ${rankingNav("overall")}
           <div class="callout callout-info">
             <div class="callout-title">快速结论与公开评分规则（满分 100 分）</div>
-            <p style="margin:0 0 0.5rem;">本榜单严格基于公开可查参数打分，<strong>不含本地实测带宽得分</strong>：线路架构与容灾能力（30 分）+ 资料与计费透明度（25 分）+ 付费灵活度与门槛（25 分）+ 协议与客户端兼容性（20 分）。</p>
-            <p style="margin:0;">注：Kuromis 因最新精确价格与流量尚未完成一手核验，暂不参与本榜自动排序。</p>
+            <p style="margin:0 0 0.5rem;">本榜单严格基于公开可查参数打分，<strong>不含本地实测带宽得分</strong>：线路架构与协议栈（30 分）+ 资料与计费透明度（25 分）+ 月付灵活度与每 GB 成本（25 分）+ 并发、地区与生态兼容（20 分）。</p>
+            <p style="margin:0;">本次共收录全部 14 个已完成公开价格与流量核对的品牌。</p>
           </div>
           <div class="table-wrap">
             <table>
@@ -710,7 +715,7 @@ export function buildRankingPages(): PageMeta[] {
           ${rankingNav("value")}
           <div class="callout callout-info">
             <div class="callout-title">快速结论与排名依据</div>
-            <p style="margin:0;">月付高流量场景下，Just My Socks 美西 CN2 GIA 1TB/500GB 套餐每 GB 单价处于较低水平（约 ¥0.072–¥0.085/GB），FlowerCloud Plus（¥58/400GB，折算 1.1x 后约 ¥0.160/GB）在全线 IEPL 专线中表现突出；若每月用量很低，应优先看下方独立的「不限时按量套餐」表（魔戒低至 ¥0.092–¥0.115/GB）。未核实套餐已自动剔除。</p>
+            <p style="margin:0;">月付高流量场景中，微风网络 Breezenet（¥8/200GB、¥18/500GB，约 ¥0.036–¥0.040/GB）、飞猫云畅享月付（¥16/350GB，约 ¥0.046/GB）与飞V轻量版（¥4.9/100GB，约 ¥0.049/GB）每 GB 单价处于极低水平；年付折算与不限时按量套餐已严格拆表展示。</p>
           </div>
 
           <h2>一、月付循环套餐性价比排行（每月清零）</h2>
@@ -719,12 +724,12 @@ export function buildRankingPages(): PageMeta[] {
           <h2 style="margin-top:2.2rem;">二、不限时按量计费套餐排行（用完为止，不可与月付混排）</h2>
           ${renderValueTable("ranking/value/index.html", value.payAsYouGoPlans, "不限时按量")}
 
-          <h2 style="margin-top:2.2rem;">三、季付 / 年付长周期套餐折算排行</h2>
-          ${renderValueTable("ranking/value/index.html", value.longCyclePlans, "季付/年付")}
+          <h2 style="margin-top:2.2rem;">三、年付折算套餐排行（需一次性年付，不可直接当作月付）</h2>
+          ${renderValueTable("ranking/value/index.html", value.longCyclePlans, "年付折算")}
 
           <div class="callout" style="margin-top:1.75rem;">
             <div class="callout-title">数据来源与计算说明</div>
-            <p style="margin:0;">美元套餐按 1 USD ≈ 7.25 CNY 仅作横向参考；TAG Special 年付 200GB 为全年总流量，计算时已按全年 200GB 分母折算；所有数据源自 <code>src/data/airports.ts</code> 统一数据库（${BUILD_DATE}）。延伸阅读：<a href="${escHtml(relPath("ranking/value/index.html", "blog/per-gb-cost-and-multiplier/index.html"))}">《性价比机场怎么算账》</a>。</p>
+            <p style="margin:0;">所有套餐价格、流量与协议均源自 <code>src/data/airports.ts</code> 统一数据库（${BUILD_DATE} 提取核对）。延伸阅读：<a href="${escHtml(relPath("ranking/value/index.html", "blog/per-gb-cost-and-multiplier/index.html"))}">《性价比机场怎么算账》</a>。</p>
           </div>
         </div>
       </section>
@@ -764,7 +769,7 @@ export function buildRankingPages(): PageMeta[] {
           ${rankingNav("budget")}
           <div class="callout callout-info">
             <div class="callout-title">快速结论</div>
-            <p style="margin:0;">总投入最低的是魔戒 130GB 不限时（¥14.9）；想要全线 IEPL 专线且月付可控，FlowerCloud Lite（¥39/月）是较常见起点；想要大流量直连优化并省心防失联，Just My Socks LA 500（$5.88/月，约 ¥42.6）流量配额充裕。</p>
+            <p style="margin:0;">标准月付入门门槛最低为飞V（¥4.9/100GB）与微风网络 Breezenet（¥8/200GB）；月付 ¥16–¥20 档可重点关注飞猫云畅享版（¥16/350GB）、萤火虫标准月付（¥16/160GB）、无忧（¥19/100GB IPLC）、暮光网络与跨界；若要永不过期备用，飞V ¥29/200GB 不限时包是独立选项。</p>
           </div>
           <div class="table-wrap">
             <table>
@@ -858,7 +863,7 @@ export function buildRankingPages(): PageMeta[] {
                   <td><a href="${escHtml(relPath("ranking/stable/index.html", `airport/${r.airport.slug}/index.html`))}"><strong>${escHtml(r.airport.name)}</strong></a></td>
                   <td>${escHtml(r.lineArchitecture)}</td>
                   <td>${escHtml(r.redundancyMechanism)}</td>
-                  <td>${escHtml(r.historyNote)}</td>
+                  <td>${escHtml(r.note)}</td>
                   <td><a class="btn btn-outline btn-sm" href="${escHtml(relPath("ranking/stable/index.html", `review/${r.airport.slug}/index.html`))}">查看评测</a></td>
                 </tr>`
                   )
@@ -955,11 +960,12 @@ export function buildAirportProfilePages(): PageMeta[] {
               <div class="card">
                 <h2 class="card-title">基础参数概览</h2>
                 <dl class="kv-list">
-                  <div class="kv-item"><dt>官网参考</dt><dd>${escHtml(a.officialUrl || "尚未核实")}</dd></div>
+                  <div class="kv-item"><dt>起步价格</dt><dd>${escHtml(a.startingPriceNote || `${formatCurrency(a.startingPrice, a.currency)}/月起`)}</dd></div>
                   <div class="kv-item"><dt>线路类型</dt><dd>${escHtml(a.lineSummary)}</dd></div>
                   <div class="kv-item"><dt>支持协议</dt><dd>${escHtml(a.protocols.join(" / "))}</dd></div>
                   <div class="kv-item"><dt>设备限制</dt><dd>${escHtml(a.deviceLimit || "尚未核实")}</dd></div>
                 </dl>
+                <p style="margin:0;font-size:0.9rem;"><strong>专属优惠码：</strong>${a.couponCode ? `<code>${escHtml(a.couponCode)}</code>` : "暂无公开优惠码"}</p>
                 <p style="margin:0;font-size:0.9rem;"><strong>覆盖地区：</strong>${escHtml(a.regions.join("、"))}</p>
                 <p style="margin:0;font-size:0.9rem;"><strong>兼容客户端：</strong>${escHtml(a.clientSupport.join("、"))}</p>
               </div>
@@ -969,12 +975,11 @@ export function buildAirportProfilePages(): PageMeta[] {
                 <p style="margin:0;font-size:0.92rem;"><strong>流媒体支持：</strong>${escHtml((a.streamingSupport || ["尚未核实"]).join("；"))}</p>
                 <p style="margin:0;font-size:0.92rem;"><strong>适合人群：</strong>${escHtml(a.suitableFor.join("、"))}</p>
                 <div class="card-footer">
-                  <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `compare/index.html`))}?brands=${escHtml(a.slug)},just-my-socks">加入横向对比</a>
-                  ${
-                    a.hasReview
-                      ? `<a class="btn btn-primary btn-sm" href="${escHtml(relPath(from, `review/${a.slug}/index.html`))}">阅读完整独立评测</a>`
-                      : `<span class="badge badge-warn">资料待进一步核实后发布评测</span>`
-                  }
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                    <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `compare/index.html`))}?brands=${escHtml(a.slug)},${a.slug === "breezenet" ? "yinxingren" : "breezenet"}">加入横向对比</a>
+                    <a class="btn btn-outline btn-sm" href="${escHtml(relPath(from, `review/${a.slug}/index.html`))}">独立评测</a>
+                  </div>
+                  <a class="btn btn-primary btn-sm" href="${escHtml(a.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">直达官网购买</a>
                 </div>
               </div>
             </div>
