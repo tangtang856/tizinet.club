@@ -242,6 +242,7 @@ pre {
   gap: 0.5rem;
 }
 
+.btn-contact,
 .btn-search,
 .btn-menu {
   display: inline-flex;
@@ -257,7 +258,21 @@ pre {
   font-size: 0.88rem;
   font-weight: 600;
   font-family: inherit;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-contact {
+  background: var(--bg-emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--accent-text);
+}
+
+.btn-contact:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
 }
 
 .btn-search:hover,
@@ -268,6 +283,21 @@ pre {
 
 .btn-menu {
   display: none;
+}
+
+.mobile-drawer-contact {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.72rem 0.5rem;
+  margin-top: 0.2rem;
+  background: transparent;
+  border: none;
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .mobile-drawer {
@@ -1483,6 +1513,150 @@ select.form-select, input.form-input {
   color: var(--text-primary);
 }
 
+/* Contact Modal & Cards */
+.contact-dialog {
+  width: 100%;
+  max-width: 700px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 48px rgba(14, 27, 22, 0.28);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  padding: 1.4rem 1.5rem 1.25rem;
+}
+
+.contact-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.contact-modal-title {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.contact-modal-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.1rem 0;
+}
+
+.contact-card {
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-icon-gmail {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.contact-icon-tg {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.contact-channel-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  margin-bottom: 0.12rem;
+}
+
+.contact-channel-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.contact-account-box {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-account-box code {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.contact-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.contact-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.contact-modal-foot a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-bento,
@@ -1513,11 +1687,25 @@ select.form-select, input.form-input {
 
 @media (max-width: 768px) {
   .main-nav,
-  .top-strip {
+  .top-strip,
+  .logo-tag {
     display: none;
+  }
+  .btn-contact,
+  .btn-search,
+  .btn-menu {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.82rem;
+    min-height: 36px;
   }
   .btn-menu {
     display: inline-flex;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-dialog {
+    padding: 1.1rem 1rem;
   }
   .quick-strip,
   .bento-scenarios,

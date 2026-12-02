@@ -3,6 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   BUILD_DATE,
+  CONTACT_EMAIL,
+  CONTACT_TELEGRAM,
+  CONTACT_TELEGRAM_URL,
   SITE_DOMAIN,
   SITE_NAME,
   canonicalFor,
@@ -183,6 +186,10 @@ export function renderLayout(meta: PageMeta): string {
       </nav>
 
       <div class="header-actions">
+        <button id="contact-open-btn" class="btn-contact" type="button" aria-label="联络我们">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>联络我们</span>
+        </button>
         <button id="search-open-btn" class="btn-search" type="button" aria-label="站内搜索">
           <span>搜索</span>
         </button>
@@ -194,6 +201,7 @@ export function renderLayout(meta: PageMeta): string {
 
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
       ${mobileNavHtml}
+      <button id="mobile-contact-btn" class="mobile-drawer-contact" type="button">联络我们（Gmail / Telegram）</button>
     </nav>
   </header>
 
@@ -259,6 +267,62 @@ export function renderLayout(meta: PageMeta): string {
         <button id="search-close-btn" class="btn btn-outline btn-sm" type="button">关闭</button>
       </div>
       <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="contact-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="contact-dialog">
+      <div class="contact-modal-head">
+        <div>
+          <span class="contact-kicker">官方直联通道 · Official Contact</span>
+          <h2 id="contact-modal-title" class="contact-modal-title">联络我们｜商务合作与资料勘误</h2>
+          <p class="contact-modal-sub">欢迎服务商提交公开套餐收录申请、节点测速参数勘误或洽谈站点推广合作。</p>
+        </div>
+        <button id="contact-close-btn" class="btn btn-outline btn-sm" type="button" aria-label="关闭联络窗口">关闭</button>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-card-top">
+            <span class="contact-icon contact-icon-gmail" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div>
+              <div class="contact-channel-name">Gmail 官方邮箱</div>
+              <span class="badge badge-blue">24 小时内邮件回复</span>
+            </div>
+          </div>
+          <p class="contact-channel-desc">适用于品牌资料提交、官方价格变动核验通知与正式商务合作对接。</p>
+          <div class="contact-account-box"><code>${escHtml(CONTACT_EMAIL)}</code></div>
+          <div class="contact-card-actions">
+            <a class="btn btn-primary btn-sm" href="mailto:${escHtml(CONTACT_EMAIL)}?subject=${encodeURIComponent(`[${SITE_NAME}] 商务合作 / 资料勘误联系`)}">发送 Gmail 邮件</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-code="${escHtml(CONTACT_EMAIL)}">复制邮箱</button>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-top">
+            <span class="contact-icon contact-icon-tg" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </span>
+            <div>
+              <div class="contact-channel-name">Telegram（TLG）</div>
+              <span class="badge badge-green">即时沟通 · 优先响应</span>
+            </div>
+          </div>
+          <p class="contact-channel-desc">适用于快速确认套餐勘误、补充测速数据及站点广告/收录合作沟通。</p>
+          <div class="contact-account-box"><code>${escHtml(CONTACT_TELEGRAM)}</code></div>
+          <div class="contact-card-actions">
+            <a class="btn btn-primary btn-sm" href="${escHtml(CONTACT_TELEGRAM_URL)}" target="_blank" rel="noopener noreferrer">前往 Telegram 联系</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-code="${escHtml(CONTACT_TELEGRAM)}">复制 TLG</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-modal-foot">
+        <span>编审原则声明：本站坚持公开透明核验，不接受付费掩盖客观缺点或虚构评分的修改请求。</span>
+        <a href="${escHtml(relPath(fileRelPath, "contact/index.html"))}">查看完整联络页 →</a>
+      </div>
     </div>
   </div>
 

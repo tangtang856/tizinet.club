@@ -3,6 +3,9 @@ import path from "node:path";
 export const SITE_DOMAIN = "https://tizinet.club";
 export const SITE_NAME = "梯子云";
 export const SITE_TAGLINE = "中文机场与 VPN 节点透明资料库";
+export const CONTACT_EMAIL = "xintangtang888@gmail.com";
+export const CONTACT_TELEGRAM = "@xintangtang";
+export const CONTACT_TELEGRAM_URL = "https://t.me/xintangtang";
 export const INDEXNOW_KEY = process.env.INDEXNOW_KEY || "e7b4c9a2d1f04839a5c6b2e8d4f1093a";
 export const BUILD_DATE = "2027-12-02";
 

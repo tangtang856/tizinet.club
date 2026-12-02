@@ -90,8 +90,50 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeSearch();
+    if (e.key === "Escape") {
+      closeSearch();
+      closeContact();
+    }
   });
+
+  var contactModal = document.getElementById("contact-modal");
+  var contactOpenBtn = document.getElementById("contact-open-btn");
+  var mobileContactBtn = document.getElementById("mobile-contact-btn");
+  var contactCloseBtn = document.getElementById("contact-close-btn");
+
+  function openContact() {
+    closeSearch();
+    if (mobileDrawer && menuBtn) {
+      mobileDrawer.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+    if (contactModal) {
+      contactModal.classList.add("is-open");
+      contactModal.setAttribute("aria-hidden", "false");
+    }
+  }
+
+  function closeContact() {
+    if (contactModal) {
+      contactModal.classList.remove("is-open");
+      contactModal.setAttribute("aria-hidden", "true");
+    }
+  }
+
+  if (contactOpenBtn) {
+    contactOpenBtn.addEventListener("click", openContact);
+  }
+  if (mobileContactBtn) {
+    mobileContactBtn.addEventListener("click", openContact);
+  }
+  if (contactCloseBtn) {
+    contactCloseBtn.addEventListener("click", closeContact);
+  }
+  if (contactModal) {
+    contactModal.addEventListener("click", function (e) {
+      if (e.target === contactModal) closeContact();
+    });
+  }
 
   if (searchInput) {
     searchInput.addEventListener("input", function () {

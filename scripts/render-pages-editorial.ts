@@ -9,7 +9,17 @@ import { GLOSSARY } from "../src/data/articles";
 import { getBrandTdk } from "../src/data/brand-tdk";
 import { ALL_BLOG_ARTICLES, ALL_GUIDES } from "../src/data/content-index";
 import { RECOMMEND_TOPICS, REVIEWS } from "../src/data/reviews";
-import { BUILD_DATE, SITE_DOMAIN, SITE_NAME, canonicalFor, escHtml, relPath } from "./site-config";
+import {
+  BUILD_DATE,
+  CONTACT_EMAIL,
+  CONTACT_TELEGRAM,
+  CONTACT_TELEGRAM_URL,
+  SITE_DOMAIN,
+  SITE_NAME,
+  canonicalFor,
+  escHtml,
+  relPath
+} from "./site-config";
 import { PageMeta } from "./render-layout";
 import { renderNodeBenchmarkSection, renderPagerNav } from "./render-pages-core";
 
@@ -950,19 +960,63 @@ export function buildTrustAndSystemPages(): PageMeta[] {
 
   const contact: PageMeta = {
     fileRelPath: "contact/index.html",
-    title: `联系方式与资料纠错 - ${SITE_NAME}`,
-    description: `向 ${SITE_NAME} 提交机场套餐价格变动反馈、勘误建议或技术支持联系。`,
-    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "联系方式" }],
+    title: `联络我们与资料纠错 - ${SITE_NAME}`,
+    description: `向 ${SITE_NAME} 提交机场套餐价格变动反馈、勘误建议、品牌收录或商务合作联系（Gmail 与 Telegram）。`,
+    breadcrumbs: [{ label: "首页", targetFile: "index.html" }, { label: "联络我们" }],
     bodyHtml: `
-      <header class="page-header"><div class="container"><h1>联系方式与资料纠错</h1></div></header>
+      <header class="page-header">
+        <div class="container">
+          <span class="badge badge-green">官方直联渠道 · Official Contact</span>
+          <h1>联络我们与资料纠错</h1>
+          <p class="section-subtitle">支持品牌透明档案收录申请、套餐/节点测速参数勘误及商务合作洽谈。</p>
+        </div>
+      </header>
       <section class="section"><div class="container article-body">
-        <h2>资料纠错与更新反馈</h2>
-        <p>机场套餐价格、流量倍率与可用域名变动较快。如果你发现本站记录的参数与某服务商当前官方页面不符，欢迎通过以下途径提交勘误：</p>
+        <h2>一、官方沟通渠道（Gmail 与 Telegram）</h2>
+        <p>机场套餐价格、流量倍率与可用域名变动较快。无论是服务商提交官方公开资料供核验更新，还是商务合作沟通，均可直接通过以下任一方式联系我们：</p>
+        <div class="contact-grid" style="margin:1.1rem 0 1.4rem;">
+          <div class="contact-card">
+            <div class="contact-card-top">
+              <span class="contact-icon contact-icon-gmail" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </span>
+              <div>
+                <div class="contact-channel-name">Gmail 官方邮箱</div>
+                <span class="badge badge-blue">24 小时内邮件回复</span>
+              </div>
+            </div>
+            <p class="contact-channel-desc">适合发送正式合作说明、品牌公开报价单与页面截图核验材料。</p>
+            <div class="contact-account-box"><code>${escHtml(CONTACT_EMAIL)}</code></div>
+            <div class="contact-card-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:${escHtml(CONTACT_EMAIL)}?subject=${encodeURIComponent(`[${SITE_NAME}] 商务合作 / 资料勘误联系`)}">发送 Gmail 邮件</a>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-code="${escHtml(CONTACT_EMAIL)}">复制邮箱</button>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-top">
+              <span class="contact-icon contact-icon-tg" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </span>
+              <div>
+                <div class="contact-channel-name">Telegram（TLG）</div>
+                <span class="badge badge-green">即时沟通 · 优先响应</span>
+              </div>
+            </div>
+            <p class="contact-channel-desc">适合快速核对套餐变更、节点测速档案更新及推广合作洽谈。</p>
+            <div class="contact-account-box"><code>${escHtml(CONTACT_TELEGRAM)}</code></div>
+            <div class="contact-card-actions">
+              <a class="btn btn-primary btn-sm" href="${escHtml(CONTACT_TELEGRAM_URL)}" target="_blank" rel="noopener noreferrer">前往 Telegram 联系</a>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-code="${escHtml(CONTACT_TELEGRAM)}">复制 TLG</button>
+            </div>
+          </div>
+        </div>
+        <h2>二、技术仓库与编审原则</h2>
         <ul class="bullet-list">
-          <li><strong>GitHub Issues：</strong>前往项目仓库 <code>https://github.com/tangtang856/tizinet.club</code> 提交 Issue，附上官方公开参考截图或链接说明。</li>
-          <li><strong>站点域名：</strong><code>${SITE_DOMAIN}</code></li>
+          <li><strong>GitHub 仓库：</strong>前往 <code>https://github.com/tangtang856/tizinet.club</code> 提交勘误反馈。</li>
+          <li><strong>正式域名：</strong><code>${SITE_DOMAIN}</code></li>
         </ul>
-        <p>我们不接受付费删改客观缺点的公关请求，但非常欢迎服务商提供最新公开可查的价格表以供核验更新。</p>
+        <p>我们不接受付费删改客观缺点的公关请求，但非常欢迎服务商通过 Gmail 或 Telegram 提供最新公开可查的价格表以供核验更新。</p>
       </div></section>
     `
   };
