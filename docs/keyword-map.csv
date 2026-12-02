@@ -1,0 +1,34 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Commercial Investigation,https://tizinet.club/,Home,P0,TiziNet.club - 2026 中文机场推荐、VPN 节点资料库与性价比机场对比指南,2026 机场推荐与 VPN 节点选型指南：透明参数与多维度对比
+机场节点,Informational / Commercial,https://tizinet.club/recommend/,Hub,P0,按场景选择机场推荐与 VPN 节点方案 - TiziNet.club,按使用场景选择机场推荐与节点方案
+性价比机场,Commercial Investigation,https://tizinet.club/ranking/value/,Ranking,P0,2026 性价比机场排行榜：每 GB 成本与倍率折算方法 - TiziNet.club,2026 性价比机场排行榜（按可核验每 GB 成本排序）
+梯子推荐,Commercial Investigation,https://tizinet.club/recommend/beginner/,Recommend,P0,新手梯子推荐与入门机场选择指南（月付试错与客户端准备） - TiziNet.club,新手入门梯子推荐：低试错成本与基础配置思路
+vpn,Informational / Navigational,https://tizinet.club/blog/how-to-choose-vpn-airport/,Blog,P0,如何挑选靠谱的 VPN 与机场节点：6 项公开指标核查清单 - TiziNet.club,如何挑选靠谱的 VPN 与机场节点：6 项公开指标核查清单
+vpn机场,Commercial Investigation,https://tizinet.club/ranking/overall/,Ranking,P0,2026 VPN 机场综合排行榜：公开参数与架构透明度对比 - TiziNet.club,2026 VPN 机场综合排行榜（公开资料维度评价）
+vpn节点,Informational / Commercial,https://tizinet.club/recommend/stable/,Recommend,P0,稳定优先 VPN 节点推荐：专线架构、多入口与容灾机制解析 - TiziNet.club,稳定优先机场与 VPN 节点推荐
+vpn推荐,Commercial Investigation,https://tizinet.club/compare/,Tool,P0,VPN 推荐与机场横向对比工具：价格、流量、协议与支持维度一览 - TiziNet.club,机场与 VPN 节点横向对比工具
+低预算机场推荐,Commercial Investigation,https://tizinet.club/recommend/budget/,Recommend,P1,低预算机场推荐与按量计费方案参考 - TiziNet.club,低预算与按量计费机场推荐
+低预算机场排行,Commercial Investigation,https://tizinet.club/ranking/budget/,Ranking,P1,低预算机场排行榜：入门价格与计费周期对比 - TiziNet.club,低预算机场排行榜（入门价格与计费周期区分）
+高端专线机场推荐,Commercial Investigation,https://tizinet.club/recommend/premium/,Recommend,P1,高端专线机场推荐：IEPL 专线与原生落地节点整理 - TiziNet.club,高端专线机场推荐：IEPL 与多入口架构解析
+机场稳定性排行,Commercial Investigation,https://tizinet.club/ranking/stable/,Ranking,P1,机场稳定性排行榜：基于线路架构与运维容灾的公开评估 - TiziNet.club,机场稳定性评估与排行（基于公开线路架构）
+AI 服务机场推荐,Commercial Investigation,https://tizinet.club/recommend/ai/,Recommend,P1,ChatGPT 与 AI 工具适用机场推荐：IP 洁净度与地区支持 - TiziNet.club,AI 服务适用机场推荐：ChatGPT 与开发工具访问要点
+流媒体机场推荐,Commercial Investigation,https://tizinet.club/recommend/streaming/,Recommend,P1,流媒体解锁机场推荐：原生 IP 落地与地区覆盖参考 - TiziNet.club,流媒体解锁机场节点推荐
+Just My Socks 评测,Brand Review,https://tizinet.club/review/just-my-socks/,Review,P1,Just My Socks 独立评测：搬瓦工官方服务套餐、线路与优缺点 - TiziNet.club,Just My Socks 深度评测：官方参数、线路结构与适用人群
+魔戒机场评测,Brand Review,https://tizinet.club/review/mojie/,Review,P1,魔戒机场（MoJie）评测：按量计费不限时套餐与使用注意事项 - TiziNet.club,魔戒机场（MoJie）评测：按量计费模式与公开资料整理
+WgetCloud 评测,Brand Review,https://tizinet.club/review/wgetcloud/,Review,P1,WgetCloud（微基云）评测：BGP/IEPL 专线套餐与限速机制解析 - TiziNet.club,WgetCloud（微基云）评测：专线架构、套餐与适用人群
+FlowerCloud 花云评测,Brand Review,https://tizinet.club/review/flowercloud/,Review,P1,FlowerCloud（花云）评测：IEPL 专线、倍率规则与订阅机制 - TiziNet.club,FlowerCloud（花云）评测：专线线路、套餐与订阅机制
+TAG 机场评测,Brand Review,https://tizinet.club/review/tag-vpn/,Review,P1,TAG 机场评测：全球多地区节点与家宽原生 IP 资料整理 - TiziNet.club,TAG 机场评测：多地区落地、套餐价格与注意事项
+Windows 机场教程,Tutorial,https://tizinet.club/guides/windows/,Guide,P1,Windows 机场使用教程：Clash Verge Rev 安装与订阅导入指南 - TiziNet.club,Windows 客户端使用教程：Clash Verge Rev 安装与配置
+Android 机场教程,Tutorial,https://tizinet.club/guides/android/,Guide,P1,Android 安卓手机机场教程：sing-box 与 v2rayNG 导入配置步骤 - TiziNet.club,Android 安卓端使用教程：订阅导入与基础分流设置
+iOS 小火箭教程,Tutorial,https://tizinet.club/guides/ios/,Guide,P1,iOS 苹果手机机场教程：Shadowrocket（小火箭）订阅与分流设置 - TiziNet.club,iOS 端 Shadowrocket（小火箭）配置教程
+macOS 机场教程,Tutorial,https://tizinet.club/guides/macos/,Guide,P1,macOS 苹果电脑机场教程：Clash Verge Rev 配置与 TUN 模式说明 - TiziNet.club,macOS 端使用教程：Clash Verge Rev 与系统代理设置
+订阅转换与分流教程,Tutorial,https://tizinet.club/guides/subscription-and-rules/,Guide,P2,机场订阅链接使用与规则分流基础教程：直连、代理与兜底策略 - TiziNet.club,订阅格式与分流规则基础教程
+每 GB 流量怎么算,Informational,https://tizinet.club/blog/per-gb-cost-and-multiplier/,Blog,P1,性价比机场怎么算账：每 GB 成本、流量倍率与周期差异解析 - TiziNet.club,性价比机场怎么算账：每 GB 成本、流量倍率与计费周期解析
+IEPL 和 CN2 GIA 区别,Informational,https://tizinet.club/blog/iepl-vs-cn2-gia-vs-direct/,Blog,P1,IEPL 专线、CN2 GIA 与公网中转线路有什么区别？ - TiziNet.club,IEPL 专线、CN2 GIA 与公网中转线路差异详解
+机场月付还是年付,Question,https://tizinet.club/blog/monthly-vs-annual-risk/,Blog,P1,买机场选月付还是年付？风险控制与双机场容灾策略 - TiziNet.club,购买机场应该选月付还是年付？风险评估与备用策略
+ChatGPT 需要什么节点,Question,https://tizinet.club/blog/ai-and-streaming-ip-guide/,Blog,P1,访问 ChatGPT 与流媒体对 VPN 节点 IP 有哪些要求？ - TiziNet.club,AI 工具与流媒体访问对节点 IP 与地区的要求
+什么是 IEPL IPLC,Glossary,https://tizinet.club/glossary/iepl-iplc/,Glossary,P2,什么是 IEPL 与 IPLC 国际专线？原理与特点科普 - TiziNet.club,什么是 IEPL 与 IPLC 专线
+什么是 CN2 GIA,Glossary,https://tizinet.club/glossary/cn2-gia/,Glossary,P2,什么是 CN2 GIA 线路？与普通线路的区别说明 - TiziNet.club,什么是 CN2 GIA 线路
+什么是流量倍率,Glossary,https://tizinet.club/glossary/traffic-multiplier/,Glossary,P2,什么是机场节点流量倍率？如何计算实际可用流量 - TiziNet.club,什么是流量倍率（Multiplier）
+TUN 模式是什么,Glossary,https://tizinet.club/glossary/tun-mode-and-system-proxy/,Glossary,P2,客户端 TUN 模式与系统代理有什么区别？适用场景说明 - TiziNet.club,系统代理与 TUN 虚拟网卡模式的区别
+代理协议科普,Glossary,https://tizinet.club/glossary/shadowsocks-trojan-hysteria2/,Glossary,P2,Shadowsocks、Trojan、VMess 与 Hysteria2 协议基础对比 - TiziNet.club,常见代理协议（SS / Trojan / VMess / Hysteria2）基础介绍

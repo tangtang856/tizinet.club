@@ -1,0 +1,20 @@
+{
+  "name": "tizinet-club",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TiziNet.club 中文机场资讯、VPN 节点资料库与 Bing SEO 静态门户",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "audit:seo": "tsx scripts/audit-seo.ts",
+    "check:links": "tsx scripts/check-links.ts",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "qa": "npm run build && npm run validate:content && npm run audit:seo && npm run check:links",
+    "indexnow": "tsx scripts/indexnow.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
