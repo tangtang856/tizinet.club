@@ -548,7 +548,7 @@ export const AIRPORTS: Airport[] = [
     tagline: "全专线架构 · ¥20/月起享 120GB 与轻量高兼容协议",
     description:
       "跨界采用全专线架构搭配 Shadowsocks 与 Trojan 轻量协议，基础版 ¥20/月提供 120GB 流量，旗舰版 ¥42/月提供 320GB 与千兆端口，兼顾移动设备低功耗与连接稳定性。",
-    affiliateUrl: "https://vip02.kuajieaff.com/#/?code=CpJKZicY",
+    affiliateUrl: "https://vip02.kuajieaff.com/#/?code=gUdHVaoC",
     startingPrice: 20,
     currency: "CNY",
     lineSummary: "全专线架构",
